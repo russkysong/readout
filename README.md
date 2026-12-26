@@ -137,7 +137,7 @@ Open the source link before quoting a statement, and quote the Russian original.
 
 This repository holds the code behind the site. The summaries and transcripts themselves are on the [site](https://readoutrussia.russkysong.com/).
 
-- **Privacy:** the site uses no cookies. It counts visits with Cloudflare Web Analytics.
+- **Privacy:** the site uses no cookies. It counts visits with Cloudflare Web Analytics and feature use with PostHog.
 - **License:** the code is under the [Apache License 2.0](LICENSE). Source texts and their translations are not covered by it; see [NOTICE](NOTICE).
 - **Contact and corrections:** [admin@russkysong.com](mailto:admin@russkysong.com)
 - **Sister project:** [readoutkorea](https://github.com/russkysong/readoutkorea) follows global policy language into Korean law.
