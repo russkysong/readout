@@ -1,0 +1,96 @@
+# Topic page definition: /topics/memory/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: memory
+kind: theme
+title_en: Historical memory and the Second World War
+title_ru: Историческая память и Вторая мировая война
+scope_en: >-
+  What Russian officials say about the past: the Great Patriotic War and Victory
+  Day, the Nuremberg trials, attempts to rewrite history, monuments and memorials
+  abroad, and the glorification of Nazism. Themes are included when their
+  heading is about the war, its memory or Nazism; passing mentions inside other
+  themes are left out.
+match:
+  title:
+    - 'great patriotic'
+    - 'second world war'
+    - 'world war ii'
+    - '\bWWII\b'
+    - 'victory day'
+    - 'victory parade'
+    - 'nuremberg'
+    - 'holocaust'
+    - 'historical memory'
+    - 'falsif\w* (of )?history'
+    - 'rewrit\w* (of )?history'
+    - 'monument'
+    - 'memorial'
+    - '\bnazi'
+    - 'neo-nazi'
+    - 'fascis'
+    - 'великой отечественной'
+    - 'великая отечественная'
+    - 'второй мировой'
+    - 'вторая мировая'
+    - 'дн\w* победы'
+    - 'парад\w* победы'
+    - 'нюрнберг'
+    - 'холокост'
+    - 'историческ\w* памят'
+    - 'фальсификац\w* истори'
+    - 'переписыван\w* истори'
+    - 'памятник'
+    - 'мемориал'
+    - 'нацизм'
+    - 'нацист'
+    - 'фашизм'
+    - 'фашист'
+  not_title:
+    - 'world war iii'
+    - 'third world war'
+    - 'треть\w* миров'
+# One quote per theme on this broad topic; the rest are a click away in the summary.
+quotes_shown: 1
+threads:
+  - key: nazism
+    en: Glorification of Nazism and neo-Nazism
+    ru: Героизация нацизма и неонацизм
+    terms: ['nazi', 'neo-nazi', 'glorification', 'heroi[sz]', 'bandera', 'fascis', 'ss veteran', 'collaborator',
+            'нацизм', 'нацист', 'неонацизм', 'героизац', 'бандер', 'фашизм', 'фашист', 'коллаборац', 'пособник']
+  - key: monuments
+    en: Monuments, memorials and graves
+    ru: Памятники, мемориалы и захоронения
+    terms: ['monument', 'memorial', 'grave', 'demolition', 'soviet soldier', 'liberator', 'cemeter', 'памятник',
+            'мемориал', 'захоронени', 'снос', 'советск\w* воин', 'освободител', 'кладбищ']
+  - key: history
+    en: Rewriting history
+    ru: Переписывание истории
+    terms: ['falsif', 'rewrit', 'revision', 'historians', 'archives', 'molotov', 'munich', 'pact', 'textbook',
+            'outcomes', 'results of', 'post-war', 'yalta', 'kuril', 'japan', 'stalin', 'фальсифик', 'переписыван',
+            'ревизи', 'историк', 'архив', 'молотов', 'мюнхен', 'пакт', 'учебник', 'итог', 'послевоен', 'ялт',
+            'курил', 'япони', 'сталин']
+  - key: nuremberg
+    en: Nuremberg, genocide and war crimes
+    ru: Нюрнберг, геноцид и военные преступления
+    terms: ['nuremberg', 'genocide', 'war crimes', 'tribunal', 'holocaust', 'leningrad', 'siege', 'statute of limitations',
+            'нюрнберг', 'геноцид', 'военн\w* преступлен', 'трибунал', 'холокост', 'ленинград', 'блокад', 'срок\w* давност']
+  - key: victory
+    en: Victory Day, veterans and remembrance
+    ru: День Победы, ветераны и память
+    terms: ['victory', 'great patriotic', 'anniversary', 'veteran', 'parade', 'immortal regiment', 'allies',
+            'patriot', 'youth', 'education', 'lesson', 'remembrance', 'патриот', 'молод', 'воспитан', 'урок',
+            'second front', 'победа', 'победы', 'великой отечественной', 'годовщин', 'юбиле', 'ветеран', 'парад',
+            'бессмертн', 'союзник', 'втор\w* фронт']
+pins:
+  - digest: 5f5c3ec7ec   # Putin, Q&A, 2026-11-19
+    ru: 'И 80 лет благодаря этим договорённостям, по сути, мир'
+  - digest: 94e7ea5292   # Lavrov, Briefing, 2026-09-26
+    ru: 'Почти весь Запад ежегодно голосует здесь, в этом зале'
+  - digest: f106d4f008   # Lavrov, Q&A, 2026-06-15
+    ru: 'Это попытка не только ликвидировать память о тех героях'
+  - digest: 73d46eec13   # Lavrov, Briefing, 2026-05-13
+    ru: 'Поэтому сегодня весьма востребована солидарная позиция наших стран о'
+  - digest: a503789f6f   # Lavrov, Interview, 2026-09-11
+    ru: 'Мне его подарил товарищ. Я с удовольствием его надел'
+exclude: []

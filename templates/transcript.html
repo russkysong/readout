@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru" class="transcript-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} — Transcript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/readout.css">
+</head>
+<body class="transcript-page">
+{% include "_bar.html" %}
+<article class="transcript transcript-bilingual">
+  <header class="transcript-head">
+    <h1 class="transcript-title">{{ title }}</h1>
+    <div class="transcript-meta">
+      {% if digest_id %}
+      <a href="/?d={{ digest_id }}">Summary</a>
+      {% endif %}
+      {% if date %}<span>{{ date|day }}</span>{% endif %}
+      {% if source %}
+      <a href="{{ source }}" target="_blank" rel="noopener">Source</a>
+      {% endif %}
+    </div>
+    {% if en_mode == 'house_translation' %}
+    <p class="transcript-note">English includes house translations where present; theme summaries mark topic starts.</p>
+    {% elif en_mode == 'unaligned_companion' %}
+    <p class="transcript-note">English is listed after the Russian. Its passages have not been matched to the Russian.</p>
+    {% elif en_mode == 'digest_gloss' %}
+    <p class="transcript-note">The English column holds only the theme summaries and quote translations from the summary.</p>
+    {% elif en_mode == 'none' %}
+    <p class="transcript-note">This transcript is in Russian only. The English is on the Summary page.</p>
+    {% endif %}
+  </header>
+
+  {% if themes_nav and themes_nav|length > 0 %}
+  <nav class="theme-toc{% if themes_nav|length > 6 %} is-collapsed{% endif %}" id="theme-toc" aria-label="Themes in this transcript">
+    <div class="toc-chips" id="toc-chips">
+      {% for t in themes_nav %}
+      <button type="button" class="toc-chip" title="{{ t.title_en }}"
+              onclick="var e=document.getElementById('{{ t.anchor }}');var n=this.closest('.theme-toc');n.querySelector('.toc-more')&&toggleThemeToc(n.querySelector('.toc-more'));if(e)e.scrollIntoView({block:'start'})">{{ t.n }}. {{ t.title_en }}</button>
+      {% endfor %}
+    </div>
+    {% if themes_nav|length > 6 %}
+    <button type="button" class="toc-more" aria-expanded="false" aria-controls="toc-chips"
+            onclick="toggleThemeToc(this)">
+      <span class="toc-label">{{ themes_nav|length }} themes</span> <span class="toc-caret" aria-hidden="true">▸</span>
+    </button>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  <table class="tr-table" aria-label="Bilingual transcript">
+    <thead>
+      <tr>
+        <th scope="col">Русский</th>
+        <th scope="col">English</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      {% if row.theme_start %}
+      <tr class="tr-theme-head" id="tr-theme-{{ row.theme_n }}">
+        <td colspan="2" class="tr-theme-label">
+          <span class="tr-theme-num">{{ row.theme_n }}</span>
+          {{ row.theme_title_en }}
+        </td>
+      </tr>
+      {% endif %}
+      <tr id="tr-row-{{ loop.index0 }}"{% if row.theme_start %} class="tr-theme-first"{% endif %}>
+        <td class="tr-ru" lang="ru">
+          {% if row.ru %}
+            {% if row.ru.speaker %}<span class="tr-speaker">{{ row.ru.speaker }}:</span> {% endif %}{{ row.ru.text }}
+          {% elif row.en %}
+            <small>No matching Russian passage</small>
+          {% endif %}
+        </td>
+        <td class="tr-en{% if not row.en %} tr-none{% endif %}{% if row.en and row.en.kind == 'gloss' %} tr-en-gloss{% endif %}" lang="en">
+          {% if row.en %}
+            {% if row.en.kind == 'generated' %}<small>House translation</small><br>{% elif row.en.kind == 'unaligned' %}<small>Cached English source</small><br>{% elif row.en.kind == 'gloss' %}<small>Theme summary</small><br>{% elif row.en.kind == 'quote' %}<small>Selected quote translation</small><br>{% endif %}
+            {% if row.en.speaker %}<span class="tr-speaker">{{ row.en.speaker }}:</span> {% endif %}{{ row.en.text }}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</article>
+{% include '_footer.html' %}
+<script>
+function toggleThemeToc(btn) {
+  const nav = btn.closest('.theme-toc');
+  if (!nav) return;
+  const collapsed = nav.classList.toggle('is-collapsed');
+  const n = nav.querySelectorAll('.toc-chip').length;
+  const caret = btn.querySelector('.toc-caret');
+  const label = btn.querySelector('.toc-label');
+  btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  if (caret) caret.textContent = collapsed ? '▸' : '▾';
+  if (label) label.textContent = n + ' themes';
+}
+</script>
+</body>
+</html>

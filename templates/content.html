@@ -1,0 +1,52 @@
+{% set title_ru = fm.get('title') or '' %}
+{% set title_en = fm.get('title_en') or '' %}
+{% if title_ru or title_en %}
+<h1 class="digest-heading">
+  {% if title_ru %}<span lang="ru">{{ title_ru }}</span>{% endif %}
+  {% if title_en and title_en != title_ru %}
+  <span class="digest-heading-en" lang="en">{{ title_en }}</span>
+  {% elif not title_ru %}
+  <span lang="en">{{ title_en }}</span>
+  {% endif %}
+</h1>
+{% endif %}
+<div class="digest-meta">
+  {% if fm.get('who') %}<span>{{ fm.get('who') }}</span>{% endif %}
+  {% if fm.get('format_label') %}<span>{{ fm.get('format_label') }}</span>{% endif %}
+  {% if fm.get('date') %}<span>{{ fm.get('date')|day }}</span>{% endif %}
+  {% if fm.get('duration') %}<span>{{ fm.get('duration') }}</span>{% endif %}
+  {% if fm.get('official') %}
+  <span class="meta-chip"><a href="{{ fm.get('official') }}" target="_blank" rel="noopener">Source</a></span>
+  {% if fm.get('source') and fm.get('source') != fm.get('official') %}
+  <span class="meta-chip"><a href="{{ fm.get('source') }}" target="_blank" rel="noopener">Video</a></span>
+  {% endif %}
+  {% elif fm.get('source') %}
+  <span class="meta-chip"><a href="{{ fm.get('source') }}" target="_blank" rel="noopener">Source</a></span>
+  {% endif %}
+  {% if has_transcript and id and not transcript %}
+  <a class="transcript-btn" href="/t/{{ id }}" target="_blank" rel="noopener">Full transcript</a>
+  {% endif %}
+  {% for p in fm.get('pair_links') or [] %}
+  <span class="meta-chip pair-chip"><a href="?d={{ p.id }}" data-id="{{ p.id }}" onclick="if (window.agendaOpenDigest) agendaOpenDigest(event, this)">{{ p.label }}</a></span>
+  {% endfor %}
+</div>
+{% if keywords %}
+<div class="digest-kw">
+  {% for k in keywords %}
+  <button type="button" onclick="topicTagClick(event, '{{ k|replace("'", "\\'") }}')">{{ k }}</button>
+  {% endfor %}
+</div>
+{% endif %}
+{% if transcript %}
+<div class="readout" data-view="summary">
+{% include '_readout_tabs.html' %}
+<section class="readout-panel panel-summary">
+{% include '_digest_summary.html' %}
+</section>
+<section class="readout-panel panel-transcript transcript-bilingual">
+  {% include '_transcript_table.html' %}
+</section>
+</div>
+{% else %}
+{% include '_digest_summary.html' %}
+{% endif %}

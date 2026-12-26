@@ -1,0 +1,66 @@
+{# Key exchange Q/A — parallel when both langs exist.
+   EN-only: script quotes (RU) beside EN Q/A so the RU column is never empty.
+   Quotes used here are skipped later in the theme grid (see content.html). #}
+{% macro exchange_turns(turns, fallback) %}
+  {% if turns %}
+    {% for turn in turns %}
+    <div class="x-turn x-{{ turn.role|lower }}">
+      <span class="x-role">{{ turn.role }}</span>
+      <span class="x-text">{{ turn.text }}</span>
+    </div>
+    {% endfor %}
+  {% elif fallback %}
+    <div class="x-turn"><span class="x-text">{{ fallback }}</span></div>
+  {% endif %}
+{% endmacro %}
+
+{% macro script_quotes(quotes) %}
+  {% for q in quotes %}
+  <blockquote class="xq-ru{% if q.famous %} famous{% endif %}"{% if q.famous %} data-famous="{{ q.famous_id }}" title="{{ q.famous_label }}"{% endif %}>
+    {% if q.famous %}<span class="famous-badge" title="{{ q.famous_label }}">★ {{ q.famous_label }}</span>{% endif %}
+    {{ q.ru }}
+    {% if q.speaker %}<cite class="q-speaker">{{ q.speaker }}</cite>{% endif %}
+  </blockquote>
+  {% if q.en %}<p class="xq-en{% if q.famous %} famous{% endif %}">{{ q.en }}</p>{% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% if t.exchange_mode == 'both' %}
+<div class="x-col x-ru" data-lang="RU">
+  <div class="x-label">Ключевой обмен</div>
+  {{ exchange_turns(t.exchange_turns_ru, t.exchange_ru) }}
+</div>
+<div class="x-col x-en" data-lang="EN">
+  <div class="x-label">Key exchange</div>
+  {{ exchange_turns(t.exchange_turns_en, t.exchange_en) }}
+</div>
+{% elif t.exchange_mode == 'en_only' and t.quotes %}
+{# Transcript quote = script grounding (RU); EN Q/A = analytical exchange #}
+<div class="x-col x-script" data-lang="RU">
+  <div class="x-label">Из стенограммы <span class="x-lang-tag">script</span></div>
+  {{ script_quotes(t.quotes) }}
+</div>
+<div class="x-col x-en" data-lang="EN">
+  <div class="x-label">Key exchange</div>
+  {{ exchange_turns(t.exchange_turns_en, t.exchange_en) }}
+</div>
+{% elif t.exchange_mode == 'en_only' %}
+<div class="x-solo" data-lang="EN">
+  <div class="x-label">Key exchange <span class="x-lang-tag">EN only</span></div>
+  {{ exchange_turns(t.exchange_turns_en, t.exchange_en) }}
+</div>
+{% elif t.exchange_mode == 'ru_only' and t.quotes %}
+<div class="x-col x-ru" data-lang="RU">
+  <div class="x-label">Ключевой обмен</div>
+  {{ exchange_turns(t.exchange_turns_ru, t.exchange_ru) }}
+</div>
+<div class="x-col x-script" data-lang="EN">
+  <div class="x-label">From the transcript <span class="x-lang-tag">script</span></div>
+  {{ script_quotes(t.quotes) }}
+</div>
+{% elif t.exchange_mode == 'ru_only' %}
+<div class="x-solo" data-lang="RU">
+  <div class="x-label">Ключевой обмен <span class="x-lang-tag">только RU</span></div>
+  {{ exchange_turns(t.exchange_turns_ru, t.exchange_ru) }}
+</div>
+{% endif %}

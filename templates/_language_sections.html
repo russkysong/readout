@@ -1,0 +1,49 @@
+{# Digest whose RU and EN theme lists do not correspond (different numbering).
+   Each language is shown whole and labelled; nothing is placed side by side,
+   so no translation relationship is implied. #}
+<section class="lang-section" lang="ru" aria-labelledby="lang-ru-h">
+  <h2 class="lang-section-title" id="lang-ru-h">Русский текст</h2>
+  {% for t in sections.ru %}
+  <section class="theme theme-solo" id="theme-ru-{{ t.n }}">
+    <h3 class="theme-title">{{ t.n }}. {{ t.title }}</h3>
+    {% if t.summary %}<p class="s-solo">{{ t.summary }}</p>{% endif %}
+    {% if t.exchange_turns %}
+    <div class="x-solo">
+      <div class="x-label">Ключевой обмен</div>
+      {% for turn in t.exchange_turns %}
+      <div class="x-turn x-{{ turn.role|lower }}"><span class="x-role">{{ 'В' if turn.role == 'Q' else 'О' }}</span><span class="x-text">{{ turn.text }}</span></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% for q in t.quotes %}
+    <blockquote class="q-solo" data-lang="RU">{{ q }}</blockquote>
+    {% endfor %}
+  {% include '_evidence_footnotes.html' %}
+  </section>
+  {% endfor %}
+</section>
+<section class="lang-section" lang="en" aria-labelledby="lang-en-h">
+  <h2 class="lang-section-title" id="lang-en-h">English text</h2>
+  {% for t in sections.en %}
+  <section class="theme theme-solo" id="theme-en-{{ t.n }}">
+    <h3 class="theme-title">{{ t.n }}. {{ t.title_en }}</h3>
+    {% if t.summary_en %}<p class="s-solo">{{ t.summary_en }}</p>{% endif %}
+    {% if t.exchange_turns %}
+    <div class="x-solo">
+      <div class="x-label">Key exchange</div>
+      {% for turn in t.exchange_turns %}
+      <div class="x-turn x-{{ turn.role|lower }}"><span class="x-role">{{ turn.role }}</span><span class="x-text">{{ turn.text }}</span></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% for q in t.quotes %}
+    <blockquote class="q-solo{% if q.famous %} famous{% endif %}" data-lang="RU" lang="ru">
+      {% if q.famous %}<span class="famous-badge">★ {{ q.famous_label }}</span>{% endif %}
+      {{ q.ru }}
+    </blockquote>
+    <blockquote class="q-solo q-solo-en" data-lang="EN">{{ q.en }}</blockquote>
+    {% endfor %}
+  {% include '_evidence_footnotes.html' %}
+  </section>
+  {% endfor %}
+</section>

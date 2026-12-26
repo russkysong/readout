@@ -1,0 +1,10 @@
+{# Summary first, transcript second. Inline handlers: fragments arrive via innerHTML, so scripts do not run. #}
+{% if transcript %}
+<div class="readout-tabs" role="tablist" aria-label="Readout view">
+  {% for view, label in [('summary', 'Summary'), ('transcript', 'Full transcript')] %}
+  <button type="button" class="readout-tab" role="tab" data-tab="{{ view }}"
+          aria-selected="{{ 'true' if view == 'summary' else 'false' }}"
+          onclick="var r=this.closest('.readout');r.dataset.view='{{ view }}';r.querySelectorAll('.readout-tab').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab==='{{ view }}'))});var u=new window.URL(location.href);{% if view == 'summary' %}u.searchParams.delete('tab'){% else %}u.searchParams.set('tab','transcript'){% endif %};history.replaceState(history.state,'',u)">{{ label }}</button>
+  {% endfor %}
+</div>
+{% endif %}

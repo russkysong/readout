@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topics · Readout</title>
+<meta name="description" content="What Russian officials have said on one subject, gathered from briefings, interviews and Q&amp;As, with the Russian original next to the English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/readout.css">
+<link rel="stylesheet" href="/static/css/topics.css">
+</head>
+<body>
+{% set section = "topics" %}{% include "_bar.html" %}
+<main class="tp">
+  <h1>Topics</h1>
+  <p class="tp-lede">What Russian officials have said on one subject, gathered from briefings, interviews,
+    Q&amp;As and meetings in this archive. Each quote is shown in the Russian original next to the English
+    and links back to its summary and the official text.</p>
+  {% for kind, heading in [('theme', 'Themes'), ('relations', 'Countries and regions')] %}
+  {% set group = topics|selectattr('kind', 'equalto', kind)|sort(attribute='title_en')|list %}
+  {% if group %}
+  <section class="tp-section" aria-labelledby="hub-{{ kind }}">
+  <h2 id="hub-{{ kind }}">{{ heading }}</h2>
+  <ul class="tp-hub">
+    {% for x in group %}
+    <li>
+      <a class="tp-hub-card" href="/topics/{{ x.slug }}/">
+        <span class="tp-hub-name"><span class="tp-hub-title">{{ x.title_en }}</span>
+        {% if x.title_ru %}<span class="tp-hub-ru" lang="ru">{{ x.title_ru }}</span>{% endif %}</span>
+        <span class="tp-hub-scope">{{ x.covers }}</span>
+        <span class="tp-hub-n">{{ x.first_year }}–{{ x.last_year }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  </section>
+  {% endif %}
+  {% endfor %}
+{% include '_footer.html' %}
+</main>
+</body>
+</html>

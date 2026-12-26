@@ -1,0 +1,11 @@
+{% if t.evidence %}
+<div class="evidence-footnotes" aria-label="Quote sources in the full transcript">
+  {% for evidence in t.evidence %}
+  {% if evidence.anchor and id %}
+  <a href="/t/{{ id }}#{{ evidence.anchor }}" target="_blank" rel="noopener" title="{{ evidence.ru }}">[{{ evidence.n }}] Transcript passage{% if evidence.end_row != evidence.start_row %} (rows {{ evidence.start_row + 1 }}–{{ evidence.end_row + 1 }}){% endif %}</a>
+  {% else %}
+  <span>[{{ evidence.n }}] No supporting Russian passage</span>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}

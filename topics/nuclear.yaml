@@ -1,0 +1,113 @@
+# Topic page definition: /topics/nuclear/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: nuclear
+kind: theme
+title_en: Nuclear weapons and arms control
+title_ru: Ядерное оружие и контроль над вооружениями
+scope_en: >-
+  What Russian officials say about nuclear weapons: New START, the INF Treaty and
+  test bans, strategic stability talks with the United States, doctrine,
+  deterrence and the risk of escalation, missile defence and weapons in space,
+  non-proliferation, Iran's nuclear programme and the Korean Peninsula. Nuclear
+  power and the Zaporozhye plant are left out. Themes are included when their
+  heading is about nuclear arms; passing mentions inside other themes are left out.
+match:
+  title:
+    - 'nuclear'
+    - 'arms control'
+    - 'new start'
+    - '\bSTART\b'
+    - 'strategic stability'
+    - '\bINF\b'
+    - 'intermediate-range'
+    - 'missile defen[cs]e'
+    - '\bABM\b'
+    - '\bCTBT\b'
+    - 'non-proliferation'
+    - 'ядерн'
+    - 'контрол\w* над вооруж'
+    - '\bСНВ'
+    - 'ДСНВ'
+    - 'ДРСМД'
+    - 'стратегическ\w* стабильн'
+    - '\bПРО\b'
+    - 'нераспростран'
+    - 'ДВЗЯИ'
+  not_title:
+    - 'nuclear power'
+    - 'nuclear energy'
+    - 'power plant'
+    - 'zaporo'
+    - 'zaporiz'
+    - '\bNPP\b'
+    - 'rosatom'
+    - '\bАЭС\b'
+    - 'атомн\w* энерг'
+    - 'атомн\w* станц'
+    - 'росатом'
+    - 'запорож'
+    - 'nuclear industry'
+    - 'nuclear medicine'
+    - 'nuclear generation'
+    - 'nuclear cooperation'
+    - 'hydrogen'
+    - 'ядерн\w* медицин'
+    - 'атомн\w* (промышлен|отрасл)'
+    - 'ядерн\w* (промышлен|отрасл)'
+    - 'водород'
+# One quote per theme on this broad topic; the rest are a click away in the summary.
+quotes_shown: 1
+threads:
+  - key: iran
+    en: Iran's nuclear programme
+    ru: Ядерная программа Ирана
+    terms: ['iran', '\bJCPOA\b', '\bIAEA\b', 'tehran', 'иран', '\bСВПД\b', '\bМАГАТЭ\b', 'тегеран']
+  - key: korea
+    en: The Korean Peninsula
+    ru: Корейский полуостров
+    terms: ['korea', '\bDPRK\b', 'pyongyang', 'коре', '\bКНДР\b', 'пхеньян']
+  - key: nonprolif
+    en: Non-proliferation and the NPT
+    ru: Нераспространение и ДНЯО
+    terms: ['non-proliferation', '\bNPT\b', 'review conference', 'nuclear-weapon-free', 'нераспростран',
+            '\bДНЯО\b', 'обзорн\w* конференц', 'безъядерн']
+  - key: defence
+    en: Missile defence, space and new weapons
+    ru: ПРО, космос и новые вооружения
+    terms: ['missile defen', '\bABM\b', 'golden dome', 'space', 'hypersonic', 'oreshnik', 'deploy', 'intermediate',
+            '\bINF\b', '\bПРО\b', 'противоракет', 'золот\w* купол', 'космос', 'гиперзвук', 'орешник', 'размещени',
+            'ДРСМД', 'средней и меньшей']
+  - key: treaties
+    en: New START, test bans and treaties
+    ru: ДСНВ, запрет испытаний и договоры
+    terms: ['new start', '\bSTART\b', 'treaty', '\bCTBT\b', 'nuclear test', 'testing', 'moratorium', 'extension',
+            '\bСНВ', 'договор', '\bДВЗЯИ\b', 'испытани', 'мораторий', 'продлени']
+  - key: doctrine
+    en: Doctrine, deterrence and escalation
+    ru: Доктрина, сдерживание и эскалация
+    terms: ['doctrine', 'deterren', 'escalat', 'nuclear war', 'threat', 'use of nuclear', 'red line', 'blackmail',
+            'tactical', 'доктрин', 'сдерживани', 'эскалац', 'ядерн\w* войн', 'угроз', 'применени', 'красн\w* лини',
+            'шантаж', 'тактическ']
+  - key: dialogue
+    en: Strategic stability talks with the United States
+    ru: Диалог о стратегической стабильности с США
+    terms: ['strategic stability', 'dialogue', 'talks', 'united states', 'washington', 'trump', 'biden', 'obama',
+            'arms control', 'стратегическ\w* стабильн', 'диалог', 'переговор', '\bСША\b', 'вашингтон', 'трамп',
+            'байден', 'обам', 'контрол\w* над вооруж']
+pins:
+  - digest: 3058d4794b   # Putin, Meeting, 2026-11-19
+    ru: 'Мы три самые большие ядерные державы: Соединённые Штаты, Россия'
+  - digest: eb48a6e5a0   # Lavrov, Briefing, 2025-09-27
+    ru: 'Новая инициатива Российской Федерации... о готовности придерживаться центральных количественных'
+  - digest: ceb01dc45e   # Zakharova, Briefing, 2025-10-23
+    ru: 'Само по себе существование практики «совместных ядерных миссий»... является'
+  - digest: d16b3eacea   # Zakharova, Briefing, 2025-11-07
+    ru: 'Задумались о непосредственном возобновлении под надуманными предлогами испытаний ядерных'
+  - digest: eb48a6e5a0   # Lavrov, Briefing, 2025-09-27
+    ru: 'Вчера в Совете Безопасности Запад отверг рациональное предложение Китая'
+exclude:
+  - {digest: c677e21987, theme: 1}   # South Africa nuclear power deal
+  - {digest: ffa41c60f8, theme: 2}   # investment memorandums (nuclear safety among them)
+  - {digest: d8279a20a8, theme: 60}  # Academy of Nuclear, Biological and Chemical Defence
+  - {digest: 5caa4a79d2, theme: 12}  # China and India: trade, commissions, nuclear, RIC

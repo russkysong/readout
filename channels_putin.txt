@@ -1,0 +1,7 @@
+# Kremlin YouTube channel, kept apart from channels.txt. Run with:
+#   python discover.py --channels-file channels_putin.txt --state-path state_putin.json \
+#     --skip-midru --skip-kremlin
+# Format: <channel_id> <slug>
+
+# "Владимир Путин", @kremlin
+UCZkiUDyOBtkaTWGRfGnKaHw kremlin

@@ -1,0 +1,129 @@
+# Topic page definition: /topics/religion/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: religion
+kind: theme
+title_en: Religion, the Church and traditional values
+title_ru: Религия, Церковь и традиционные ценности
+scope_en: >-
+  What Russian officials say about faith and the churches: the Russian Orthodox
+  Church and the state, the Church in Ukraine, Christians of the Middle East,
+  Russia and the Islamic world, the Vatican and dialogue between religions, and
+  "traditional values" set against the West. Themes are included when their
+  heading is about religion; passing mentions inside other themes are left out.
+match:
+  # Case-insensitive patterns tested against each theme's EN and RU title.
+  title:
+    - '\bchurch(es)?\b'
+    - 'orthodox'
+    - 'patriarch'
+    - 'religio'
+    - 'interfaith'
+    - 'christian'
+    - 'islam'
+    - 'muslim'
+    - 'vatican'
+    - '\bpope\b'
+    - 'holy see'
+    - 'clergy'
+    - 'traditional values'
+    - 'spiritual'
+    - '\blavra\b'
+    - 'autocephal'
+    - 'церк'
+    - 'православ'
+    - 'патриарх'
+    - 'религи'
+    - 'христиан'
+    - 'ислам'
+    - 'мусульм'
+    - 'ватикан'
+    - 'духовн'
+    - 'традиционн\w* ценност'
+    - 'конфесс'
+    - 'автокефал'
+    - '\bлавр[аеуы]\b'
+  # Titles that match a pattern above but are not about religion.
+  not_title:
+    - 'islamic state'
+    - '\bISIS\b'
+    - '\bISIL\b'
+    - 'ИГИЛ'
+    - 'исламск\w* государств'
+    - 'islamic emirate'
+    - 'исламск\w* эмират'
+    - 'islamist'
+    - 'исламист'
+    - 'muslim brotherhood'
+    - 'братья-мусульман'
+    - 'islamic coalition'
+    - 'исламск\w* коалици'
+    - 'islamabad'
+    - 'исламабад'
+    - 'bila tserkva'
+    - 'бел\w* церк'
+    - 'christian schmidt'
+    - 'кристиан\w* шмидт'
+# Each theme goes to the thread with the most term hits (title hits count 3, summary hits 1).
+threads:
+  - key: ukraine
+    en: The Church in Ukraine
+    ru: Церковь на Украине
+    terms: ['ukrain', 'kiev', 'kyiv', '\blavra\b', 'autocephal', 'schism', '\bUOC\b', 'canonical', 'zelensk',
+            'украин', 'киев', '\bлавр[аеуы]\b', 'автокефал', 'раскол', '\bУПЦ\b', 'каноническ', 'зеленск']
+  - key: middle_east
+    en: Christians of the Middle East
+    ru: Христиане Ближнего Востока
+    terms: ['middle east', 'syria', 'iraq', 'levant', 'antioch', 'jerusalem', 'persecution of christians',
+            'christianophob', 'genocide', 'ближн\w* восто', 'сири', 'ирак', 'левант', 'антиох', 'иерусалим',
+            'христианофоб', 'геноцид']
+  - key: islam
+    en: Russia and the Islamic world
+    ru: Россия и исламский мир
+    terms: ['islam', 'muslim', '\bOIC\b', 'organi[sz]ation of islamic', 'tatarstan', 'kazan', 'sunni', 'shia',
+            'ислам', 'мусульм', '\bОИС\b', 'татарстан', 'казан', 'суннит', 'шиит']
+  - key: church_state
+    en: Faith, the Orthodox Church and the Russian state
+    ru: Вера, Православная церковь и российское государство
+    terms: ['russian orthodox church', 'patriarch', 'kirill', '\bROC\b', 'church diplomacy', 'ecclesiastical',
+            'statehood', 'third rome', 'civili[sz]ation', 'spiritual', 'multi-religious', 'multinational',
+            'christ the saviour', 'русск\w* православн\w* церк', 'патриарх', 'кирилл', '\bРПЦ\b',
+            'церковн\w* дипломат', 'государственност', 'третий рим', 'цивилизац', 'духовн', 'многоконфесс',
+            'многонациональн', 'храм\w* христа']
+  - key: values
+    en: Traditional values and the West
+    ru: Традиционные ценности и Запад
+    terms: ['traditional values', 'traditional spiritual', 'moral values', 'liberal', 'neoliberal', '\bLGBT',
+            'western values', 'european values', 'post-christian', 'christian roots', 'conservative', 'education',
+            'традиционн\w* ценност', 'нравствен', 'либерал', '\bЛГБТ', 'западн\w* ценност',
+            'европейск\w* ценност', 'консерват', 'образован']
+  - key: dialogue
+    en: The Vatican and dialogue between religions
+    ru: Ватикан и диалог религий
+    terms: ['vatican', '\bpope\b', 'holy see', 'catholic', 'interchurch', 'interfaith', 'inter-religious',
+            'interreligious', 'religious freedom', 'religious factor', 'extremis', 'serbia', 'st\.? sava',
+            'greek', 'greece', 'cyprus', 'armenian apostolic', 'ватикан', 'папа римск', 'святой престол',
+            'католи', 'межцерковн', 'межконфесс', 'межрелиги', 'экстремиз', 'серби', 'сербск', 'греци',
+            'греческ', 'армянск\w* апостольск']
+# Pinned key lines: a digest id (as in /d/<id>/) and the first words of the RU quote.
+# Picked from single-speaker events only, so the speaker shown is the one who said it.
+pins:
+  - digest: 523698784e   # Putin, Patriarch Kirill's 80th birthday, 2026-11-20
+    ru: Возникла единая религия. После этого возник единый русский народ
+  - digest: e5b5d8bcb5   # Putin, interview, 2024-02-09
+    ru: Но в конечном итоге это православие, восточное христианство
+  - digest: 93c4550f2b   # Lavrov, 2025-05-21
+    ru: А язык и религии - это то, что в отношении русских на Украине
+  - digest: 77d4616970   # Lavrov, Russia and the Islamic world, 2026-05-14
+    ru: Среди безусловных внешнеполитических приоритетов России
+  - digest: 37b39bdd14   # Lavrov, 2017-12-15
+    ru: Продолжаем энергичную работу по защите христиан
+  - digest: efbf0a97b9   # Lavrov, press conference, 2017-01-17
+    ru: Это скорее не те ценности, которые исповедовали деды, прадеды европейцев
+# Themes to leave out even though their title matches: {digest: <id>, theme: <n>}.
+exclude:
+  - {digest: b0cf434f75, theme: 7}   # US withdrawal from UNESCO and its debt
+  - {digest: 3fe74804a9, theme: 17}  # Greenland, Rutte, China and New START
+  - {digest: 2ddf134fc1, theme: 1}   # Lavrov's diplomatic agenda (Iran, Laos, Uzbekistan)
+  - {digest: e3f7bc9f7b, theme: 7}   # Arab League and OIC in the Syria support group
+  - {digest: 5c0325a0ae, theme: 9}   # Syrian-led transition and the terrorist threat

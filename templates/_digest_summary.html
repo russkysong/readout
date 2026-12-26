@@ -1,0 +1,43 @@
+{% if themes %}
+{% if themes|length > 6 %}
+<nav class="theme-toc is-collapsed" id="theme-toc" aria-label="Themes in this digest">
+  <button type="button" class="toc-more" id="toc-more-btn" aria-expanded="false" aria-controls="toc-chips"
+          onclick="toggleThemeToc(this)">
+    <span class="toc-label">{{ themes|length }} themes</span> <span class="toc-caret" aria-hidden="true">▸</span>
+  </button>
+  <div class="toc-chips" id="toc-chips">
+    {% for t in themes %}
+    <button type="button" class="toc-chip" title="{{ t.title_en }}" onclick="var e=document.getElementById('theme-{{ t.n }}');var n=this.closest('.theme-toc');n.querySelector('.toc-more')&&toggleThemeToc(n.querySelector('.toc-more'));if(e)e.scrollIntoView({block:'start'})">{{ t.n }}. {{ t.title_en }}</button>
+    {% endfor %}
+  </div>
+</nav>
+{% endif %}
+<div class="themes">
+  {% for t in themes %}
+  <section class="theme" id="theme-{{ t.n }}">
+    <h3 class="theme-title">{{ t.n }}. {{ t.title_en }}</h3>
+    <div class="theme-grid">
+      {% if t.summary_ru %}<p class="s-ru" data-lang="RU">{{ t.summary_ru }}</p>{% else %}<p class="s-ru s-empty" data-lang="RU" aria-hidden="true"></p>{% endif %}
+      {% if t.summary_en %}<p class="s-en" data-lang="EN">{{ t.summary_en }}</p>{% else %}<p class="s-en s-empty" data-lang="EN" aria-hidden="true"></p>{% endif %}
+      {% include '_exchange.html' %}
+      {% set quotes_paired = (t.exchange_mode == 'en_only' or t.exchange_mode == 'ru_only') and t.quotes %}
+      {% if not quotes_paired %}
+      {% for q in t.quotes %}
+      <blockquote class="q-ru{% if q.famous %} famous{% endif %}" data-lang="RU"{% if q.famous %} data-famous="{{ q.famous_id }}" title="{{ q.famous_label }}"{% endif %}>
+        {% if q.famous %}<span class="famous-badge">★ {{ q.famous_label }}</span>{% endif %}
+        {{ q.ru }}
+        {% if q.speaker %}<cite class="q-speaker">{{ q.speaker }}</cite>{% endif %}
+      </blockquote>
+      <blockquote class="q-en{% if q.famous %} famous{% endif %}" data-lang="EN">{{ q.en }}</blockquote>
+      {% endfor %}
+      {% endif %}
+    </div>
+  {% include '_evidence_footnotes.html' %}
+  </section>
+  {% endfor %}
+</div>
+{% elif sections %}
+{% include '_language_sections.html' %}
+{% else %}
+{{ html | safe }}
+{% endif %}

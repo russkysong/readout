@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Readout: English Digests of Russian Official Statements</title>
+<meta name="description" content="Readout publishes free English summaries and translations of official Russian statements from the Kremlin and the Foreign Ministry, beside the Russian originals, with source links and topic pages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://readout.russkysong.com/">
+<meta property="og:title" content="Readout: English Digests of Russian Official Statements">
+<meta property="og:description" content="Readout publishes free English summaries and translations of official Russian statements from the Kremlin and the Foreign Ministry, beside the Russian originals, with source links and topic pages.">
+<meta property="og:image" content="https://readout.russkysong.com/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Readout wordmark with three-bar mark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Readout: English Digests of Russian Official Statements">
+<meta name="twitter:description" content="Readout publishes free English summaries and translations of official Russian statements from the Kremlin and the Foreign Ministry, beside the Russian originals, with source links and topic pages.">
+<meta name="twitter:image" content="https://readout.russkysong.com/static/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><line x1='3' y1='6' x2='11' y2='6' stroke='%231e3a5f' stroke-width='2.5' stroke-linecap='round'/><line x1='3' y1='10' x2='16' y2='10' stroke='%230f172a' stroke-width='2.5' stroke-linecap='round'/><line x1='3' y1='14' x2='13' y2='14' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'/></svg>">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/static/css/readout.css">
+{# Slimmer faces + display=swap; non-blocking so LCP text paints with system fallbacks #}
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Readout cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Readout collects digests of official Russian press: statements from the Kremlin and the Russian Foreign Ministry, and transcripts of official video such as briefings, interviews and meetings. Speakers include Putin, Lavrov, Zakharova, Mishustin, Nabiullina and Medvedev."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are sources cited in Readout?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each digest links to its official source. The Russian text is primary, and the English is a translation and summary of it, shown beside the Russian original. Quoted passages carry numbered references that link to the matching passage in the full transcript."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Readout free, and do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Readout is free to read and needs no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are Readout digests organized?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each digest is tagged by speaker and by format: meeting, briefing, interview, question and answer session, or Direct Line. You can filter by speaker and topic, or search by title and keyword. The Topics pages gather what officials have said on one subject across many digests."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" onclick="toggleNav()" aria-label="Show or hide the list" title="Show/hide list">☰</button>
+  <a class="logo" href="/" onclick="return goHome(event)" title="Home">
+    <svg class="logo-mark" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+      <line x1="3" y1="6"  x2="11" y2="6"  stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="3" y1="10" x2="16" y2="10" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="3" y1="14" x2="13" y2="14" stroke="var(--ink-muted)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-word">
+      <strong>Readout</strong>
+    </span>
+  </a>
+  <nav class="tabs" aria-label="Source">
+    <a class="tab {{ 'active' if active_tab in ('all', 'youtube', 'articles') else '' }}" href="/">Summaries</a>
+    <a class="tab" href="/topics/">Topics</a>
+  </nav>
+  <div class="search-wrap">
+    <input id="q" type="search" placeholder="Search titles & topics…" value="{{ q }}" autocomplete="off"
+           aria-label="Search titles and topics" role="combobox" aria-autocomplete="list"
+           aria-controls="search-suggest" aria-expanded="false">
+    <div id="search-suggest" class="search-suggest" role="listbox" hidden></div>
+    <div id="search-match" class="search-match" hidden>
+      <button type="button" class="search-match-chip" id="search-match-chip" title="Filter by this topic"></button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Summary list">
+    <div class="filter-bar">
+      <div class="pill-row" id="spk-row" role="group" aria-label="Speaker">
+        <button type="button" class="pill active" data-spk="all" onclick="setSpk(this)">All</button>
+        <button type="button" class="pill" data-spk="putin" onclick="setSpk(this)">Putin</button>
+        <button type="button" class="pill" data-spk="lavrov" onclick="setSpk(this)">Lavrov</button>
+        {% if active_tab != 'youtube' %}
+        <button type="button" class="pill" data-spk="zakharova" onclick="setSpk(this)">Zakharova</button>
+        {% endif %}
+        {% if active_tab != 'articles' %}
+        <button type="button" class="pill" data-spk="mishustin" onclick="setSpk(this)">Mishustin</button>
+        <button type="button" class="pill" data-spk="nabiullina" onclick="setSpk(this)">Nabiullina</button>
+        <button type="button" class="pill" data-spk="medvedev" onclick="setSpk(this)">Medvedev</button>
+        {% endif %}
+      </div>
+      <div class="filter-foot">
+        <span class="foot-right"><span class="lang-name">Titles</span>
+          <span class="lang-toggle" role="group" aria-label="Title language">
+            <button type="button" class="lt active" data-lang="ru" onclick="setTitleLang('ru')">RU</button>
+            <button type="button" class="lt" data-lang="en" onclick="setTitleLang('en')">EN</button>
+          </span>
+        </span>
+        <button type="button" class="clear-filters" id="clear-filters" onclick="clearAll()" hidden>Clear filters</button>
+        <span id="topic-active" hidden>Topic: <span id="topic-active-name"></span><button type="button" onclick="openTopicPanel(activeTopic)">Timeline</button></span>
+      </div>
+      <div class="advanced-filters" id="advanced-filters" style="display:none;" hidden>
+        <div class="pill-row format-row" id="fmt-row" role="group" aria-label="Format">
+          <button type="button" class="pill fmt active" data-fmt="all" onclick="setFmt(this)">All types</button>
+          <button type="button" class="pill fmt" data-fmt="meeting" onclick="setFmt(this)" title="Bilateral meetings & joint pressers with foreign counterparts">Meeting</button>
+          <button type="button" class="pill fmt" data-fmt="briefing" onclick="setFmt(this)" title="Prepared briefings and statements">Briefing</button>
+          <button type="button" class="pill fmt" data-fmt="interview" onclick="setFmt(this)" title="Sit-down interviews">Interview</button>
+          <button type="button" class="pill fmt" data-fmt="qa" onclick="setFmt(this)" title="Media Q&A and answers to questions">Q&A</button>
+          <button type="button" class="pill fmt" data-fmt="direct_line" onclick="setFmt(this)" title="Direct Line / «Итоги года»: hours-long live Q&A with the public and press">Direct Line</button>
+        </div>
+        {% if meeting_countries %}
+        <div class="pill-row country-row" id="country-row" role="group" aria-label="Meeting country" hidden>
+          <button type="button" class="pill country active" data-country="" onclick="setCountry(this)">All countries</button>
+          {% for c, cnt in meeting_countries %}
+          <button type="button" class="pill country" data-country="{{ c }}" onclick="setCountry(this)">{{ c }}</button>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="select-row">
+          <select id="era-select" class="mini-select" aria-label="Period" onchange="setEra(this.value)">
+            <option value="">Period</option>
+            <option value="before">Before 2022</option>
+            <option value="war">2022–now</option>
+          </select>
+          {% if active_tab != 'articles' %}
+          <select id="len-select" class="mini-select" aria-label="Length" onchange="setLen(this.value)">
+            <option value="">Length</option>
+            <option value="short">Under 10m</option>
+            <option value="medium">10–60m</option>
+            <option value="long">1 hour+</option>
+          </select>
+          {% endif %}
+          <button type="button" class="pill famous-filter" id="famous-filter" data-famous="0" onclick="toggleFamous(this)" title="Summaries with iconic or famous quoted lines">★ Famous quotes</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-list" id="sidebar-list">
+      <div id="list-loading" class="digest-list-skel" aria-busy="true" aria-label="Loading" role="status">
+      <div class="skel-digest-dh" aria-hidden="true"><div class="skel-static w40"></div></div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w90"></div>
+        <div class="skel-digest-chips"><span class="skel-static skel-chip"></span></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w80"></div>
+        <div class="skel-digest-chips"><span class="skel-static skel-chip"></span><span class="skel-static skel-chip skel-chip-wide"></span></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w90"></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w80"></div>
+        <div class="skel-digest-chips"><span class="skel-static skel-chip"></span></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w90"></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w80"></div>
+        <div class="skel-digest-chips"><span class="skel-static skel-chip skel-chip-wide"></span></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w90"></div>
+        <div class="skel-digest-chips"><span class="skel-static skel-chip"></span></div>
+      </div>
+      <div class="skel-digest-row" aria-hidden="true">
+        <div class="skel-static skel-kicker"></div>
+        <div class="skel skel-title w80"></div>
+      </div>
+      </div>
+      <div id="list-empty" class="list-empty" hidden>
+        <p class="list-empty-msg">{% if q %}No matching summaries for “{{ q }}”.{% else %}No matching summaries.{% endif %}</p>
+        <div class="list-empty-actions">
+          <button type="button" class="list-empty-clear" onclick="clearAll()">Clear filters</button>
+        </div>
+      </div>
+      <button type="button" class="list-more" id="list-more" hidden onclick="loadMoreDigests()">Load more</button>
+    </div>
+  </nav>
+
+  <main class="panel" id="panel" tabindex="-1">
+    <div class="empty-state" id="empty-state">
+      <div class="agenda" id="agenda-panel">
+        <header class="agenda-head">
+          <h1 class="agenda-title">Official Russian statements</h1>
+          <p class="agenda-intro">Summaries of Kremlin and Foreign Ministry statements, theme by theme, with English translations beside the Russian originals. The Russian text is primary.</p>
+        </header>
+
+        <div class="agenda-grid">
+          <div class="agenda-main">
+            <h2 class="home-h" id="agenda-latest-label">Latest</h2>
+            <ul class="agenda-recent" id="agenda-latest" aria-label="Latest summaries">
+              {% if recent_digests %}
+              {% for it in recent_digests %}
+              <li>
+                <a href="?d={{ it.id }}"
+                   class="agenda-recent-link"
+                   data-id="{{ it.id }}"
+                   data-rel="{{ it.rel }}"
+                   onclick="agendaOpenDigest(event, this)">{{ it.display_title or it.title }}</a>
+                <span class="agenda-recent-date">{{ it.date }}</span>
+              </li>
+              {% endfor %}
+              {% endif %}
+            </ul>
+            {% if hot_topics %}
+            <div class="agenda-board-wrap">
+              <div class="agenda-board-head">
+                <h2 class="home-h">Most frequent topics, last 90 days</h2>
+                {% if hot_topics|selectattr('rising')|list %}<span class="agenda-board-key"><span class="agenda-rising" aria-hidden="true">↑</span> rising</span>{% endif %}
+              </div>
+              <ol class="agenda-board" role="group" aria-label="Agenda themes">
+                {% for ht in hot_topics %}
+                <li>
+                  <button type="button"
+                          class="agenda-row{% if ht.rising %} rising{% endif %}"
+                          data-topic="{{ ht.label }}"
+                          title="{% if ht.rising %}Rising · {% endif %}Filter the list"
+                          onclick="filterByAgenda(this.dataset.topic)">
+                    <span class="agenda-row-label">{{ ht.label[:1]|upper }}{{ ht.label[1:] }}{% if ht.rising %} <span class="agenda-rising" aria-label="Rising">↑</span>{% endif %}</span>
+                  </button>
+                </li>
+                {% endfor %}
+              </ol>
+            </div>
+            {% endif %}
+          </div>
+
+          <aside class="agenda-side">
+            {% if speakers %}
+            <section class="agenda-block">
+              <h2 class="home-h">Latest from each speaker</h2>
+              <ul class="home-list">
+                {% for s in speakers %}
+                <li><a href="?d={{ s.latest_id }}" data-id="{{ s.latest_id }}" onclick="agendaOpenDigest(event, this)">
+                  <span class="home-name">{{ s.label }}</span>
+                  <span class="home-title" data-ru="{{ s.ru }}" data-en="{{ s.latest_title }}">{{ s.ru }}</span>
+                  <span class="home-date">{{ s.date|day }}</span>
+                </a></li>
+                {% endfor %}
+              </ul>
+            </section>
+            {% endif %}
+            {% if top_meetings %}
+            <section class="agenda-block">
+              <h2 class="home-h">Latest meeting with each country or bloc</h2>
+              <ul class="home-list">
+                {% for m in top_meetings %}
+                <li><a href="?d={{ m.id }}" data-id="{{ m.id }}" onclick="agendaOpenDigest(event, this)">
+                  <span class="home-name">{{ m.country }}</span>
+                  <span class="home-title" data-ru="{{ m.ru }}" data-en="{{ m.title }}">{{ m.ru }}</span>
+                  <span class="home-date">{{ m.date|day }}</span>
+                </a></li>
+                {% endfor %}
+              </ul>
+            </section>
+            {% endif %}
+          </aside>
+        </div>
+      </div>
+    </div>
+    <div id="digest-content" style="display:none"></div>
+    {% include '_footer.html' %}
+  </main>
+</div>
+
+<aside id="wiki" aria-label="Topic context" aria-hidden="true">
+  <button type="button" class="wk-close" onclick="closeWiki()" title="Close" aria-label="Close topic panel">×</button>
+  <div id="wiki-body"></div>
+</aside>
+
+<script>
+const KW_ALIASES = {{ kw_aliases | default({}) | tojson }};
+const SEARCH_KEYWORDS = {{ all_keywords | default([]) | tojson }};
+const SEARCH_HOT = {{ ((hot_topics | map(attribute='label') | list) if hot_topics else []) | tojson }};
+const SEARCH_SUGGEST_MAX = 8;
+const SEARCH_URL_DEBOUNCE_MS = 250;
+const DIGEST_INDEX_URL = {{ ('/digests-index-youtube.json' if active_tab == 'youtube' else '/digests-index-articles.json' if active_tab == 'articles' else '/digests-index.json') | tojson }};
+const ACTIVE_TAB = {{ active_tab | tojson }};
+const FMT_LABELS = {meeting:'Meeting', briefing:'Briefing', interview:'Interview', qa:'Q&A', direct_line:'Direct Line'};
+const LIST_PAGE = 60;
+let DIGEST_INDEX = [];
+let FILTERED_ITEMS = [];
+let listShown = LIST_PAGE;
+let digestsReady = false;
+
+function normKwKey(s) {
+  return String(s || '').trim().toLowerCase().replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ');
+}
+function canonKw(s) {
+  const k = normKwKey(s);
+  return KW_ALIASES[k] || String(s || '').trim();
+}
+function kwEqual(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const ca = canonKw(a), cb = canonKw(b);
+  return ca.toLowerCase() === cb.toLowerCase()
+    || a.toLowerCase() === b.toLowerCase()
+    || ca.toLowerCase() === b.toLowerCase()
+    || a.toLowerCase() === cb.toLowerCase();
+}
+
+/** Deduped suggestion pool: common keywords + agenda labels. */
+const SEARCH_POOL = (() => {
+  const seen = new Set();
+  const out = [];
+  function add(label, count) {
+    const key = normKwKey(label);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push({ label: String(label), count: count || 0 });
+  }
+  (SEARCH_KEYWORDS || []).forEach(pair => {
+    if (Array.isArray(pair)) add(pair[0], pair[1]);
+    else if (pair && pair[0]) add(pair[0], pair[1]);
+  });
+  (SEARCH_HOT || []).forEach(label => add(label, 0));
+  return out;
+})();
+
+let activeSpk = 'all';
+let activeFmt = 'all';
+let activeCountry = '';
+let activeFamous = false;
+let activeTopic = '';
+let activeEra = '';
+let activeLen = '';
+let titleLang = localStorage.getItem('titleLang') || 'ru';
+let suggestIndex = -1;
+let urlSyncTimer = null;
+
+const isMobile = () => matchMedia('(max-width: 700px)').matches;
+
+function showList() {
+  document.body.classList.remove('reading');
+  document.querySelectorAll('.digest-item').forEach(i => i.classList.remove('active'));
+  const params = setFilterParams(new URLSearchParams(location.search));
+  ['d', 'item', 'tab'].forEach(k => params.delete(k));
+  const qs = params.toString();
+  history.replaceState({}, '', location.pathname + (qs ? '?' + qs : ''));
+  window.scrollTo(0, 0);
+  showEmpty();
+}
+
+function showEmpty() {
+  closeWiki();
+  document.getElementById('empty-state').style.display = '';
+  document.getElementById('digest-content').style.display = 'none';
+  document.getElementById('digest-content').innerHTML = '';
+  document.querySelectorAll('.digest-item').forEach(i => i.classList.remove('active'));
+}
+
+/** Logo / home: main page for this tab (no open digest, filters cleared). */
+function goHome(evt) {
+  if (evt) {
+    // Allow middle-click / cmd-click to open in new tab via real <a href>
+    if (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.button === 1) return true;
+    evt.preventDefault();
+  }
+  const home = '/';
+  history.pushState({}, '', home);
+  clearAll();
+  closeWiki();
+  document.body.classList.remove('reading');
+  document.querySelectorAll('.digest-item').forEach(i => i.classList.remove('active'));
+  showEmpty();
+  window.scrollTo(0, 0);
+  return false;
+}
+
+function toggleNav() {
+  if (isMobile()) {
+    document.body.classList.contains('reading') ? showList() : document.body.classList.add('reading');
+  } else {
+    const hidden = document.body.classList.toggle('nav-hidden');
+    localStorage.setItem('navHidden', hidden ? '1' : '');
+  }
+}
+
+function applyTitleLang() {
+  document.querySelectorAll('.item-title, .home-title').forEach(el => {
+    const ru = el.dataset.ru || '';
+    const en = (el.dataset.en || '').trim();
+    // Prefer EN when toggled; if EN is missing or still Cyrillic-only, keep RU
+    const enOk = en && en !== ru && /[A-Za-z]/.test(en);
+    el.textContent = (titleLang === 'en' && enOk) ? en : ru;
+    el.classList.toggle('title-en-missing', titleLang === 'en' && !enOk);
+  });
+  document.querySelectorAll('.lang-toggle .lt').forEach(b => b.classList.toggle('active', b.dataset.lang === titleLang));
+}
+
+function setTitleLang(l) {
+  titleLang = l;
+  localStorage.setItem('titleLang', l);
+  applyTitleLang();
+  paintLatestBoard();
+  syncUrl();
+}
+
+function digestDisplayTitle(it) {
+  const ru = it.list_title || it.title || '';
+  const en = (it.display_title || it.title_en || '').trim();
+  const enOk = en && en !== (it.title || '') && /[A-Za-z]/.test(en);
+  if (titleLang === 'en' && enOk) return en;
+  return ru || en || it.id;
+}
+
+function markSet(id, on) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('set', on);
+}
+
+function setEra(v) { activeEra = v; markSet('era-select', !!v); applyFilters(); }
+function setLen(v) { activeLen = v; markSet('len-select', !!v); applyFilters(); }
+
+function setSpk(btn) {
+  activeSpk = btn.dataset.spk;
+  document.querySelectorAll('#spk-row .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+  syncUrl();
+}
+
+function setFmt(btn) {
+  activeFmt = btn.dataset.fmt || 'all';
+  document.querySelectorAll('#fmt-row .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (activeFmt !== 'meeting') {
+    activeCountry = '';
+    document.querySelectorAll('#country-row .pill').forEach(p =>
+      p.classList.toggle('active', (p.dataset.country || '') === ''));
+  }
+  syncCountryRow();
+  applyFilters();
+}
+
+function setCountry(btn) {
+  const c = btn.dataset.country || '';
+  activeCountry = (activeCountry === c) ? '' : c;
+  document.querySelectorAll('#country-row .pill').forEach(p =>
+    p.classList.toggle('active', (p.dataset.country || '') === activeCountry));
+  applyFilters();
+}
+
+function syncCountryRow() {
+  const row = document.getElementById('country-row');
+  if (!row) return;
+  row.hidden = activeFmt !== 'meeting';
+}
+
+function toggleFamous(btn) {
+  activeFamous = !activeFamous;
+  if (btn) {
+    btn.classList.toggle('active', activeFamous);
+    btn.dataset.famous = activeFamous ? '1' : '0';
+  }
+  applyFilters();
+}
+
+function clearAll() {
+  activeSpk = 'all'; activeFmt = 'all'; activeCountry = ''; activeFamous = false;
+  activeTopic = ''; activeEra = ''; activeLen = '';
+  document.getElementById('q').value = '';
+  document.querySelectorAll('#spk-row .pill').forEach(p => p.classList.toggle('active', p.dataset.spk === 'all'));
+  document.querySelectorAll('#fmt-row .pill').forEach(p => p.classList.toggle('active', p.dataset.fmt === 'all'));
+  document.querySelectorAll('#country-row .pill').forEach(p =>
+    p.classList.toggle('active', (p.dataset.country || '') === ''));
+  const ff = document.getElementById('famous-filter');
+  if (ff) { ff.classList.remove('active'); ff.dataset.famous = '0'; }
+  ['era-select', 'len-select'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('set'); }
+  });
+  syncCountryRow();
+  syncTopicUi();
+  closeSuggest();
+  applyFilters();
+  syncUrl();
+}
+
+function toggleThemeToc(btn) {
+  const nav = btn && btn.closest ? btn.closest('.theme-toc') : document.getElementById('theme-toc');
+  if (!nav) return;
+  const collapsed = nav.classList.toggle('is-collapsed');
+  const n = (nav.querySelectorAll('.toc-chip') || []).length;
+  const caret = btn.querySelector('.toc-caret');
+  const label = btn.querySelector('.toc-label');
+  btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  if (caret) caret.textContent = collapsed ? '▸' : '▾';
+  if (label) label.textContent = n + ' themes';
+}
+
+function toggleFilters(force) {
+  const panel = document.getElementById('advanced-filters');
+  if (!panel) return;
+  const caret = document.getElementById('filters-caret');
+  const btn = document.getElementById('filters-toggle-btn');
+  const currentlyHidden = panel.style.display === 'none' || panel.hasAttribute('hidden');
+  const open = force === undefined ? currentlyHidden : force;
+  panel.style.display = open ? '' : 'none';
+  if (open) panel.removeAttribute('hidden');
+  else panel.setAttribute('hidden', '');
+  if (caret) caret.textContent = open ? '▾' : '▸';
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function syncTopicUi() {
+  document.getElementById('topic-active').hidden = !activeTopic;
+  document.getElementById('topic-active-name').textContent = activeTopic.charAt(0).toUpperCase() + activeTopic.slice(1);
+  document.querySelectorAll('.agenda-row').forEach(b => b.setAttribute('aria-pressed', b.dataset.topic === activeTopic));
+}
+
+/** Filter the list by a topic from the home page. */
+function filterByAgenda(topic) {
+  if (!topic) return;
+  activeTopic = (activeTopic === topic) ? '' : topic;
+  syncTopicUi();
+  applyFilters();
+  syncUrl();
+  showEmpty();
+  if (isMobile()) { document.body.classList.remove('reading'); window.scrollTo(0, 0); }
+}
+
+function agendaOpenDigest(evt, el) {
+  evt.preventDefault();
+  const id = el.dataset.id;
+  const target = id && document.querySelector(`.digest-item[data-id="${CSS.escape(id)}"]`);
+  if (target) loadDigest(target);
+  else if (id) openById(id);
+  else if (el.dataset.rel) openRel(el.dataset.rel);
+}
+
+function topicTagClick(evt, topic) {
+  evt.preventDefault();
+  evt.stopPropagation();
+  openTopicPanel(topic);
+}
+
+let TOPICS = {}, KW2SLUG = {};
+let KEYWORD_MAP = { keywords: {}, kw_to_key: {} };
+let _mapFilter = { speaker: '', format: '' };
+let _mapActiveKey = '';
+
+fetch('/topics.json').then(r => r.json()).then(d => { TOPICS = d.topics || {}; KW2SLUG = d.kw_to_slug || {}; }).catch(() => {});
+fetch('/keyword-map.json').then(r => r.json()).then(d => {
+  KEYWORD_MAP = d && d.keywords ? d : { keywords: {}, kw_to_key: {} };
+}).catch(() => {});
+
+function escAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/'/g, '&#39;');
+}
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function resolveMapKey(keyword) {
+  if (!keyword) return '';
+  const kws = KEYWORD_MAP.keywords || {};
+  const map = KEYWORD_MAP.kw_to_key || {};
+  if (kws[keyword]) return keyword;
+  const lo = String(keyword).toLowerCase();
+  if (kws[lo]) return lo;
+  if (map[keyword]) return map[keyword];
+  if (map[lo]) return map[lo];
+  const canon = canonKw(keyword);
+  if (canon && kws[canon.toLowerCase()]) return canon.toLowerCase();
+  if (canon && map[canon]) return map[canon];
+  if (canon && map[canon.toLowerCase()]) return map[canon.toLowerCase()];
+  // fuzzy: match label
+  for (const [key, payload] of Object.entries(kws)) {
+    if ((payload.label || '').toLowerCase() === lo) return key;
+  }
+  return '';
+}
+
+function yearBarsHtml(byYear) {
+  const entries = Object.entries(byYear || {}).sort((a, b) => a[0].localeCompare(b[0]));
+  if (!entries.length) return '';
+  const max = Math.max(...entries.map(([, n]) => n), 1);
+  const bars = entries.map(([, n]) => {
+    const h = Math.max(12, Math.round((n / max) * 100));
+    return `<i style="height:${h}%"></i>`;
+  }).join('');
+  const cap = entries.length
+    ? `${entries[0][0]}–${entries[entries.length - 1][0]}`
+    : '';
+  return `<div class="wk-years" aria-hidden="true">${bars}</div>` +
+    (cap ? `<div class="wk-years-cap">${escHtml(cap)}</div>` : '');
+}
+
+function renderMapTimeline(keyword) {
+  const key = resolveMapKey(keyword) || _mapActiveKey;
+  const payload = (KEYWORD_MAP.keywords || {})[key];
+  const body = document.getElementById('wiki-body');
+  if (!payload) {
+    body.innerHTML = `<div class="wk-empty">No timeline for “${escHtml(keyword)}” yet. Search for it to find summaries.</div>`;
+    return;
+  }
+  _mapActiveKey = key;
+  // Compact JSON keys: d/sp/fmt/cp/id/rel/th/tn/co/ti (also accept long form)
+  const normOcc = (o) => ({
+    date: o.d || o.date || '',
+    speaker: o.sp || o.speaker || '',
+    format: o.fmt || o.format || '',
+    counterpart: o.cp || o.counterpart || '',
+    digest_id: o.id || o.digest_id || '',
+    rel: o.rel || '',
+    theme: o.th || o.theme || '',
+    title: o.ti || o.title || '',
+    co_keywords: o.co || o.co_keywords || [],
+  });
+  let occs = (payload.occurrences || []).map(normOcc);
+  if (_mapFilter.speaker) {
+    occs = occs.filter(o => (o.speaker || '').toLowerCase() === _mapFilter.speaker.toLowerCase());
+  }
+  if (_mapFilter.format) {
+    occs = occs.filter(o => (o.format || '') === _mapFilter.format);
+  }
+
+  const filters = [
+    ['', 'All'],
+    ['Lavrov', 'Lavrov'],
+    ['Zakharova', 'Zakharova'],
+    ['Putin', 'Putin'],
+    ['Mishustin', 'Mishustin'],
+    ['Nabiullina', 'Nabiullina'],
+    ['Medvedev', 'Medvedev'],
+    ['fmt:meeting', 'Meeting'],
+    ['fmt:briefing', 'Briefing'],
+    ['fmt:qa', 'Q&A'],
+    ['fmt:interview', 'Interview'],
+    ['fmt:direct_line', 'Direct Line'],
+  ].filter(([v]) => !v || v.startsWith('fmt:') || (payload.speakers || {})[v]).map(([val, lab]) => {
+    let on = false;
+    if (val.startsWith('fmt:')) {
+      on = _mapFilter.format === val.slice(4);
+    } else if (!val) {
+      on = !_mapFilter.speaker && !_mapFilter.format;
+    } else {
+      on = _mapFilter.speaker === val && !_mapFilter.format;
+    }
+    return `<button type="button" class="wk-filter${on ? ' on' : ''}" data-map-filter="${escAttr(val)}">${escHtml(lab)}</button>`;
+  }).join('');
+
+  const cap = 80;
+  const items = occs.slice(0, cap).map(o => {
+    const fmtLab = o.format || '';
+    const cp = o.counterpart || '';
+    const theme = o.theme || o.title || 'Summary';
+    const event = o.title && o.title !== theme
+      ? (cp ? `${o.title} · ${cp}` : o.title)
+      : (cp || '');
+    const co = (o.co_keywords || []).slice(0, 5).map(c =>
+      `<button type="button" class="wk-co-chip" data-co="${escAttr(c)}">${escHtml(c)}</button>`
+    ).join('');
+    return `<li>
+      <div class="wk-d">${escHtml(fmtDay(o.date))}</div>
+      <button type="button" class="wk-card" data-open-id="${escAttr(o.digest_id)}" data-open-rel="${escAttr(o.rel)}">
+        <div class="wk-row">
+          ${[o.speaker, FMT_LABELS[fmtLab] || fmtLab, cp].filter(Boolean).map(x => `<span>${escHtml(x)}</span>`).join(' ')}
+        </div>
+        <div class="wk-theme">${escHtml(theme)}</div>
+        ${event ? `<div class="wk-event">${escHtml(event)}</div>` : ''}
+      </button>
+      ${co ? `<div class="wk-co">${co}</div>` : ''}
+    </li>`;
+  }).join('');
+
+  // Related from topics.json if available
+  const slug = KW2SLUG[payload.label] || KW2SLUG[keyword] || KW2SLUG[Object.keys(KW2SLUG).find(k => k.toLowerCase() === String(keyword).toLowerCase()) || ''];
+  const t = slug && TOPICS[slug];
+  let relatedHtml = '';
+  if (t && t.related && t.related.length) {
+    const chips = t.related.filter(s => TOPICS[s]).slice(0, 8).map(s => {
+      const lab = TOPICS[s].label || s;
+      return `<button type="button" class="wk-chip" data-related="${escAttr(lab)}">${escHtml(lab)}</button>`;
+    }).join('');
+    if (chips) relatedHtml = `<div class="wk-sec">Often near</div><div class="wk-rel">${chips}</div>`;
+  }
+
+  const meta = payload.first && payload.last ? `${fmtDay(payload.first)} to ${fmtDay(payload.last)}` : '';
+  body.innerHTML =
+    `<div class="wk-h">${escHtml(payload.label.charAt(0).toUpperCase() + payload.label.slice(1))}</div>` +
+    `<div class="wk-meta">${escHtml(meta)}</div>` +
+    `<div class="wk-filters">${filters}</div>` +
+    yearBarsHtml(payload.by_year) +
+    (items
+      ? `<ul class="wk-tl">${items}</ul>`
+      : `<div class="wk-empty">No contexts match this filter.</div>`) +
+    relatedHtml;
+
+  body.querySelectorAll('[data-map-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.getAttribute('data-map-filter') || '';
+      if (!v) {
+        _mapFilter = { speaker: '', format: '' };
+      } else if (v.startsWith('fmt:')) {
+        const f = v.slice(4);
+        _mapFilter = { speaker: '', format: _mapFilter.format === f ? '' : f };
+      } else {
+        _mapFilter = {
+          speaker: _mapFilter.speaker === v ? '' : v,
+          format: '',
+        };
+      }
+      renderMapTimeline(payload.label);
+    });
+  });
+  body.querySelectorAll('.wk-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-open-id');
+      const rel = btn.getAttribute('data-open-rel');
+      if (id) openById(id, { keepMap: true });
+      else if (rel) openRel(rel, { keepMap: true });
+    });
+  });
+  body.querySelectorAll('[data-co]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openTopicPanel(btn.getAttribute('data-co') || '');
+    });
+  });
+  body.querySelectorAll('[data-related]').forEach(btn => {
+    btn.addEventListener('click', () => openTopicPanel(btn.getAttribute('data-related') || ''));
+  });
+}
+
+function openTopicPanel(keyword) {
+  const panel = document.getElementById('wiki');
+  const body = document.getElementById('wiki-body');
+  if (!keyword) return;
+
+  const key = resolveMapKey(keyword);
+  const hasMap = key && KEYWORD_MAP.keywords && KEYWORD_MAP.keywords[key];
+
+  // Fallback: topics.json digest list only (pre–keyword-map)
+  if (!hasMap) {
+    const slug = KW2SLUG[keyword] || KW2SLUG[Object.keys(KW2SLUG).find(k => k.toLowerCase() === String(keyword).toLowerCase()) || ''];
+    const t = slug && TOPICS[slug];
+    if (!t) {
+      const box = document.getElementById('q');
+      if (box) { box.value = keyword; applyFilters(); scheduleSearchUrlSync(); updateSearchMatchChip(keyword); }
+      return;
+    }
+    const apps = (t.appearances || []).slice().reverse().slice(0, 40).map(a => {
+      const open = a.rel ? `data-open-rel="${escAttr(a.rel)}"` : '';
+      return `<li>
+        <div class="wk-d">${escHtml(fmtDay(a.date))}</div>
+        <button type="button" class="wk-card" ${open}>
+          <div class="wk-row"><span>${escHtml(a.speaker)}</span></div>
+          <div class="wk-theme">${escHtml(a.title || '')}</div>
+        </button>
+      </li>`;
+    }).join('');
+    body.innerHTML =
+      `<div class="wk-h">${escHtml(t.label)}</div>` +
+      `<div class="wk-meta">${escHtml(fmtDay(t.first))} to ${escHtml(fmtDay(t.last))}</div>` +
+      `<ul class="wk-tl">${apps}</ul>`;
+    body.querySelectorAll('.wk-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rel = btn.getAttribute('data-open-rel');
+        if (rel) openRel(rel);
+      });
+    });
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    return;
+  }
+
+  _mapFilter = { speaker: '', format: '' };
+  renderMapTimeline(keyword);
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden', 'false');
+}
+
+function digestUrl(id) {
+  const params = setFilterParams(new URLSearchParams({ d: id }));
+  return '?' + params.toString();
+}
+
+async function openById(id, opts) {
+  const keepMap = opts && opts.keepMap;
+  const push = !(opts && opts.push === false);
+  if (!keepMap) closeWiki();
+  const target = document.querySelector(`.digest-item[data-id="${CSS.escape(id)}"]`);
+  if (target) { loadDigest(target, null, push); return; }
+  const box = document.getElementById('digest-content');
+  document.getElementById('empty-state').style.display = 'none';
+  box.style.display = 'block';
+  document.body.classList.add('reading');
+  if (push) history.pushState({}, '', digestUrl(id));
+  focusText();
+  await loadInto(box, '/c/' + encodeURIComponent(id));
+}
+
+/** Legacy: open by filesystem rel (wiki appearances may still use rel). */
+async function openRel(rel, opts) {
+  const el = document.querySelector(`.digest-item[data-rel="${CSS.escape(rel)}"]`);
+  if (el && el.dataset.id) { openById(el.dataset.id, opts); return; }
+  // Fall back to legacy content path if id not in list (e.g. replaced clip)
+  const keepMap = opts && opts.keepMap;
+  if (!keepMap) closeWiki();
+  const box = document.getElementById('digest-content');
+  document.getElementById('empty-state').style.display = 'none';
+  box.style.display = 'block';
+  document.body.classList.add('reading');
+  await loadInto(box, '/content/' + rel.split('/').map(encodeURIComponent).join('/'));
+}
+
+function closeWiki() {
+  const panel = document.getElementById('wiki');
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden', 'true');
+}
+
+function speakerLabel(spk0) {
+  if (!spk0) return '';
+  if (spk0.startsWith('putin')) return 'Putin';
+  if (spk0.startsWith('lavrov')) return 'Lavrov';
+  if (spk0.startsWith('zakharova')) return 'Zakharova';
+  if (spk0.startsWith('mishustin')) return 'Mishustin';
+  if (spk0.startsWith('nabiullina')) return 'Nabiullina';
+  if (spk0.startsWith('medvedev')) return 'Medvedev';
+  return '';
+}
+
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fmtDay(d, noYear) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || '');
+  return m ? (+m[3]) + ' ' + MON[m[2] - 1] + (noYear ? '' : ' ' + m[1]) : (d || '');
+}
+function buildDigestItem(item) {
+  const a = document.createElement('a');
+  a.className = 'digest-item';
+  a.href = '?d=' + encodeURIComponent(item.id);
+  a.dataset.id = item.id || '';
+  a.dataset.rel = item.rel || '';
+  a.dataset.spk = (item.categories || []).join(' ');
+  a.dataset.fmt = item.format || '';
+  a.dataset.counterpart = item.counterpart || '';
+  a.dataset.famous = item.has_famous ? '1' : '0';
+  a.dataset.famousLabels = (item.famous_labels || []).join('|');
+  a.dataset.famousSnippets = (item.famous_snippets || []).join(' | ');
+  a.dataset.month = (item.date || '').slice(0, 7);
+  a.dataset.len = item.length || '';
+  a.dataset.topics = (item.topics || []).join(',');
+  a.dataset.keywords = (item.keywords || []).join(',');
+  a.addEventListener('click', function(event) { loadDigest(this, event); });
+
+  const title = document.createElement('div');
+  title.className = 'item-title';
+  const ru = item.list_title || item.title || '';
+  const en0 = item.display_title || item.title_en || item.title || '';
+  const en = (en0 === item.title) ? ru : en0;  // no EN title: same as RU, so the toggle keeps RU
+  title.dataset.ru = ru;
+  title.dataset.en = en;
+  title.title = en || item.title || ru;
+  title.textContent = (titleLang === 'en' ? (en || ru) : (ru || en));
+
+  const meta = document.createElement('div');
+  meta.className = 'item-meta';
+  const spk0 = (item.categories && item.categories[0]) || item.category || '';
+  const spk = speakerLabel(spk0);
+  const fmt = item.format || '';
+  const parts = [fmtDay(item.date, true), spk];
+  parts.push((FMT_LABELS[fmt] || fmt) + (fmt === 'meeting' && item.counterpart ? ', ' + item.counterpart : ''));
+  if (item.kind !== 'youtube') parts.push({midru: 'mid.ru', kremlin: 'kremlin.ru'}[item.slug] || '');
+  parts.push(item.duration || '');
+  parts.filter(Boolean).forEach(x => { const f = document.createElement('span'); f.textContent = x; meta.append(f, ' '); });
+  a.appendChild(title);
+  a.appendChild(meta);
+  return a;
+}
+
+function renderDigestList(items) {
+  const root = document.getElementById('sidebar-list');
+  const empty = document.getElementById('list-empty');
+  const more = document.getElementById('list-more');
+  if (!root) return;
+  root.querySelectorAll('.date-header, .digest-item, #list-loading').forEach(n => n.remove());
+  const frag = document.createDocumentFragment();
+  let lastDate = null;
+  for (const item of items) {
+    const date = item.date ? MONTH[item.date.slice(5, 7) - 1] + ' ' + item.date.slice(0, 4) : 'No date';
+    if (date !== lastDate) {
+      lastDate = date;
+      const h = document.createElement('div');
+      h.className = 'date-header';
+      h.setAttribute('data-dh', '');
+      h.textContent = date;
+      frag.appendChild(h);
+    }
+    frag.appendChild(buildDigestItem(item));
+  }
+  const before = empty || more;
+  if (before) root.insertBefore(frag, before);
+  else root.appendChild(frag);
+}
+
+function updateLoadMore() {
+  const more = document.getElementById('list-more');
+  if (!more) return;
+  const remaining = digestsReady ? (FILTERED_ITEMS.length - listShown) : 0;
+  if (remaining > 0) {
+    more.hidden = false;
+    more.textContent = 'Load more';
+  } else {
+    more.hidden = true;
+  }
+}
+
+function loadMoreDigests() {
+  listShown += LIST_PAGE;
+  paintFilteredList();
+}
+
+function paintFilteredList() {
+  const slice = FILTERED_ITEMS.slice(0, listShown);
+  renderDigestList(slice);
+  applyTitleLang();
+  updateLoadMore();
+  // date headers: all shown rows are visible
+  document.querySelectorAll('[data-dh]').forEach(h => { h.style.display = ''; });
+  document.getElementById('clear-filters').hidden =
+    !(activeSpk !== 'all' || activeFmt !== 'all' || activeCountry || activeFamous || activeTopic || activeEra || activeLen || document.getElementById('q').value);
+  updateListEmpty(FILTERED_ITEMS.length, document.getElementById('q').value.trim());
+  updateSearchMatchChip(document.getElementById('q').value.trim());
+  paintLatestBoard();
+}
+
+function digestMatchesFilters(item, q) {
+  const spk = (item.categories || []).join(' ');
+  const spkOk = activeSpk === 'all' || spk.split(' ').some(c => c.startsWith(activeSpk));
+  const fmtOk = activeFmt === 'all' || (item.format || '') === activeFmt;
+  const countryOk = !activeCountry || (item.counterpart || '') === activeCountry;
+  const famousOk = !activeFamous || !!item.has_famous;
+  const yr = (item.date || '').slice(0, 4);
+  const eraOk = !activeEra || (yr && (activeEra === 'before' ? yr < '2022' : yr >= '2022'));
+  const lenOk = !activeLen || (item.length || '') === activeLen;
+  const tags = [...(item.topics || []), ...(item.keywords || [])];
+  const topicOk = !activeTopic || tags.some(t => kwEqual(t, activeTopic));
+  const qCanon = q ? canonKw(q).toLowerCase() : '';
+  const famousBlob = ((item.famous_labels || []).join(' ') + ' ' + (item.famous_snippets || []).join(' ')).toLowerCase();
+  const titleBlob = ((item.title || '') + ' ' + (item.display_title || item.title_en || '')).toLowerCase();
+  const topicsBlob = (item.topics || []).join(' ').toLowerCase();
+  const keywordsBlob = (item.keywords || []).join(' ').toLowerCase();
+  const qOk = !q
+    || titleBlob.includes(q)
+    || topicsBlob.includes(q)
+    || keywordsBlob.includes(q)
+    || (item.counterpart || '').toLowerCase().includes(q)
+    || famousBlob.includes(q)
+    || (qCanon && keywordsBlob.includes(qCanon))
+    || tags.some(t => kwEqual(t, q));
+  return spkOk && fmtOk && countryOk && famousOk && eraOk && lenOk && topicOk && qOk;
+}
+
+async function bootDigestList() {
+  const loading = document.getElementById('list-loading');
+  try {
+    const res = await fetch(DIGEST_INDEX_URL);
+    if (!res.ok) throw new Error('index HTTP ' + res.status);
+    const data = await res.json();
+    DIGEST_INDEX = data.items || [];
+  } catch (err) {
+    if (loading) {
+      loading.className = 'list-empty';
+      loading.removeAttribute('aria-busy');
+      loading.setAttribute('aria-label', 'Error');
+      loading.innerHTML = '<p class="list-empty-msg">Could not load summaries.</p><button type="button" class="list-empty-clear">Try again</button>';
+      loading.querySelector('button').addEventListener('click', bootDigestList);
+    }
+    console.warn('digest index failed', err);
+    return;
+  }
+  digestsReady = true;
+  const params = new URLSearchParams(location.search);
+  const id = params.get('d');
+  const legacy = params.get('item');
+  // Deep link: load enough rows that the target is in the list
+  if (id || legacy) {
+    const hit = DIGEST_INDEX.find(it =>
+      (id && it.id === id) || (legacy && it.rel === legacy));
+    if (hit) {
+      const idx = DIGEST_INDEX.findIndex(it => it.id === hit.id);
+      if (idx >= 0) listShown = Math.max(listShown, idx + 1);
+    }
+  }
+  applyFilters();
+  let target = id && document.querySelector(`.digest-item[data-id="${CSS.escape(id)}"]`);
+  if (!target && legacy) {
+    target = document.querySelector(`.digest-item[data-rel="${CSS.escape(legacy)}"]`);
+    if (target && target.dataset.id) {
+      history.replaceState({}, '', digestUrl(target.dataset.id));
+    }
+  }
+  if (target) loadDigest(target, null, false);
+  else if (id) openById(id, { push: false });
+  else if (legacy) openRel(legacy, { push: false });
+}
+
+function applyFilters() {
+  if (!digestsReady) return;
+  const q = document.getElementById('q').value.toLowerCase();
+  FILTERED_ITEMS = DIGEST_INDEX.filter(it => digestMatchesFilters(it, q));
+  listShown = LIST_PAGE;
+  // Keep a deep-linked digest visible after filter changes when it still matches
+  const params = new URLSearchParams(location.search);
+  const id = params.get('d');
+  if (id) {
+    const idx = FILTERED_ITEMS.findIndex(it => it.id === id);
+    if (idx >= 0) listShown = Math.max(listShown, idx + 1);
+  }
+  paintFilteredList();
+}
+
+function updateListEmpty(visible, qRaw) {
+  const box = document.getElementById('list-empty');
+  if (!box) return;
+  box.hidden = visible !== 0;
+  if (visible) return;
+  box.querySelector('.list-empty-msg').textContent = qRaw ? 'No matching summaries for “' + qRaw + '”.' : 'No matching summaries.';
+  document.getElementById('clear-filters').hidden = true;
+}
+
+/** Keep Latest in step with the list filters. */
+function paintLatestBoard() {
+  const ul = document.getElementById('agenda-latest');
+  const label = document.getElementById('agenda-latest-label');
+  if (!ul) return;
+  const top = FILTERED_ITEMS.slice(0, 5);
+  if (label) label.hidden = top.length === 0;
+  ul.hidden = top.length === 0;
+  ul.innerHTML = '';
+  top.forEach(it => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '?d=' + encodeURIComponent(it.id);
+    a.className = 'agenda-recent-link';
+    a.dataset.id = it.id;
+    if (it.rel) a.dataset.rel = it.rel;
+    a.textContent = digestDisplayTitle(it);
+    a.addEventListener('click', (ev) => agendaOpenDigest(ev, a));
+    const span = document.createElement('span');
+    span.className = 'agenda-recent-date';
+    span.textContent = fmtDay(it.date);
+    a.appendChild(span);
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+}
+
+
+function findExactSuggest(qRaw) {
+  const q = (qRaw || '').trim();
+  if (!q) return null;
+  return SEARCH_POOL.find(s => kwEqual(s.label, q)) || null;
+}
+
+function updateSearchMatchChip(qRaw) {
+  const wrap = document.getElementById('search-match');
+  const chip = document.getElementById('search-match-chip');
+  if (!wrap || !chip) return;
+  const hit = findExactSuggest(qRaw);
+  const suggestOpen = document.getElementById('search-suggest') && !document.getElementById('search-suggest').hidden;
+  if (!hit || suggestOpen || (activeTopic && kwEqual(activeTopic, hit.label))) {
+    wrap.hidden = true;
+    return;
+  }
+  chip.textContent = 'Topic: ' + hit.label;
+  chip.dataset.topic = hit.label;
+  wrap.hidden = false;
+}
+
+/** Put the search and filters into the address, so refresh and shared links keep them. */
+function setFilterParams(params) {
+  const q = document.getElementById('q').value.trim();
+  const vals = { q, speaker: activeSpk === 'all' ? '' : activeSpk, topic: activeTopic, titles: titleLang === 'en' ? 'en' : '' };
+  for (const [k, v] of Object.entries(vals)) {
+    if (v) params.set(k, v);
+    else params.delete(k);
+  }
+  return params;
+}
+
+function syncUrl() {
+  clearTimeout(urlSyncTimer);
+  const qs = setFilterParams(new URLSearchParams(location.search)).toString();
+  const next = location.pathname + (qs ? '?' + qs : '') + location.hash;
+  if (next !== location.pathname + location.search + location.hash) history.replaceState({}, '', next);
+}
+
+function readUrlFilters() {
+  const params = new URLSearchParams(location.search);
+  document.getElementById('q').value = params.get('q') || '';
+  const spk = document.querySelector(`#spk-row .pill[data-spk="${CSS.escape(params.get('speaker') || 'all')}"]`);
+  activeSpk = spk ? spk.dataset.spk : 'all';
+  document.querySelectorAll('#spk-row .pill').forEach(b => b.classList.toggle('active', b.dataset.spk === activeSpk));
+  activeTopic = params.get('topic') || '';
+  syncTopicUi();
+  if (params.get('titles') === 'en') titleLang = 'en';
+}
+
+function scheduleSearchUrlSync() {
+  clearTimeout(urlSyncTimer);
+  urlSyncTimer = setTimeout(syncUrl, SEARCH_URL_DEBOUNCE_MS);
+}
+
+function filterSuggest(qRaw) {
+  const q = (qRaw || '').trim().toLowerCase();
+  if (!q) return [];
+  const scored = [];
+  for (const s of SEARCH_POOL) {
+    const lab = s.label.toLowerCase();
+    const canon = canonKw(s.label).toLowerCase();
+    let score = -1;
+    if (lab === q || canon === q || kwEqual(s.label, qRaw)) score = 100;
+    else if (lab.startsWith(q) || canon.startsWith(q)) score = 80;
+    else if (lab.includes(q) || canon.includes(q)) score = 40;
+    if (score < 0) continue;
+    scored.push({ ...s, score: score + Math.min(s.count, 20) });
+  }
+  scored.sort((a, b) => b.score - a.score || b.count - a.count || a.label.localeCompare(b.label));
+  return scored.slice(0, SEARCH_SUGGEST_MAX);
+}
+
+function closeSuggest() {
+  const box = document.getElementById('search-suggest');
+  const input = document.getElementById('q');
+  const wrap = input && input.closest('.search-wrap');
+  if (box) { box.hidden = true; box.replaceChildren(); }
+  if (input) input.setAttribute('aria-expanded', 'false');
+  if (wrap) wrap.classList.remove('has-suggest');
+  suggestIndex = -1;
+  updateSearchMatchChip(input ? input.value.trim() : '');
+}
+
+function renderSuggest(items) {
+  const box = document.getElementById('search-suggest');
+  const input = document.getElementById('q');
+  const wrap = input && input.closest('.search-wrap');
+  if (!box || !input) return;
+  box.replaceChildren();
+  if (!items.length) {
+    closeSuggest();
+    return;
+  }
+  items.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'search-suggest-item';
+    btn.id = 'search-opt-' + i;
+    btn.setAttribute('role', 'option');
+    btn.setAttribute('aria-selected', i === suggestIndex ? 'true' : 'false');
+    const lab = document.createElement('span');
+    lab.textContent = s.label;
+    btn.appendChild(lab);
+    btn.addEventListener('mousedown', evt => {
+      evt.preventDefault();
+      pickSuggest(s.label);
+    });
+    box.appendChild(btn);
+  });
+  box.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  if (wrap) wrap.classList.add('has-suggest');
+  updateSearchMatchChip(input.value.trim());
+}
+
+function highlightSuggest() {
+  const box = document.getElementById('search-suggest');
+  if (!box || box.hidden) return;
+  [...box.children].forEach((el, i) => {
+    el.setAttribute('aria-selected', i === suggestIndex ? 'true' : 'false');
+  });
+  const input = document.getElementById('q');
+  if (input) {
+    input.setAttribute('aria-activedescendant',
+      suggestIndex >= 0 ? 'search-opt-' + suggestIndex : '');
+  }
+}
+
+function pickSuggest(label) {
+  const input = document.getElementById('q');
+  if (input) input.value = label;
+  closeSuggest();
+  applyFilters();
+  syncUrl();
+  updateSearchMatchChip(label);
+}
+
+function applySearchAsTopic(label) {
+  if (!label) return;
+  activeTopic = label;
+  const input = document.getElementById('q');
+  if (input) input.value = '';
+  closeSuggest();
+  syncTopicUi();
+  applyFilters();
+  syncUrl();
+  showEmpty();
+}
+
+function onSearchInput() {
+  const input = document.getElementById('q');
+  const q = input ? input.value : '';
+  suggestIndex = -1;
+  applyFilters();
+  scheduleSearchUrlSync();
+  renderSuggest(filterSuggest(q));
+}
+
+/** Hand the keyboard to the text, so the arrow keys scroll it. Keyboard users moving through the list stay there. */
+function focusText(evt) {
+  const inList = document.activeElement && document.activeElement.closest('.sidebar');
+  if (!inList || (evt && evt.detail > 0)) document.getElementById('panel').focus({ preventScroll: true });
+}
+
+/** Load a summary into the reading pane; a failure offers another try. */
+async function loadInto(box, url) {
+  const request = box._request = {};
+  box.innerHTML = skeletonHtml();
+  let html;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    html = await res.text();
+  } catch (err) {
+    if (box._request !== request) return;
+    box.innerHTML = '<p class="load-error">Could not load this summary. <button type="button">Try again</button></p>';
+    box.querySelector('button').addEventListener('click', () => loadInto(box, url));
+    return;
+  }
+  if (box._request !== request) return;
+  box.innerHTML = html;
+  if (new URLSearchParams(location.search).get('tab') === 'transcript') box.querySelector('[data-tab="transcript"]')?.click();
+  colorize(box);
+}
+
+function skeletonHtml() {
+  return `<div class="loading" aria-busy="true" aria-label="Loading">
+    <div class="skel w40"></div>
+    <div class="skel w80"></div>
+    <div class="skel w60"></div>
+    <div class="skel w80"></div>
+    <div class="skel w60"></div>
+  </div>`;
+}
+
+async function loadDigest(el, evt, push = true) {
+  evt && evt.preventDefault();
+  if (el.classList.contains('active')) return;
+  const id = el.dataset.id;
+  if (push && id) history.pushState({}, '', digestUrl(id));
+  document.querySelectorAll('.digest-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.body.classList.add('reading');
+  window.scrollTo(0, 0);
+  document.getElementById('empty-state').style.display = 'none';
+  const box = document.getElementById('digest-content');
+  box.style.display = 'block';
+  document.getElementById('panel').scrollTop = 0;
+  focusText(evt);
+  await loadInto(box, id ? ('/c/' + encodeURIComponent(id)) : ('/content/' + el.dataset.rel));
+}
+
+function cleanEnGloss(s) {
+  // Mirror gloss_normalize.clean_en_gloss (trailing punct after notes allowed)
+  const tail = '[.!?,;:"\'»\\s]*';
+  let t = String(s || '').trim().replace(/^["']|["']$/g, '');
+  t = t.replace(/^\s*\[The suggestion:\]\s*/i, '');
+  t = t.replace(/^\s*\[(?:Note|Editor|Analysis|Commentary):\s*[^\]]*\]\s*/i, '');
+  for (let i = 0; i < 6; i++) {
+    const prev = t;
+    t = t.replace(new RegExp('\\s*\\*\\([^)]{3,200}\\)\\*' + tail + '$'), '');
+    t = t.replace(new RegExp('\\s*\\[[^\\]]{0,120}(?:signaling|signalling|note|framing|literally|proverb|from the journalist|included as|emphasis|i\\.e\\.)[^\\]]{0,120}\\]' + tail + '$', 'i'), '');
+    t = t.replace(new RegExp('\\s*\\((?:proverb|a Russian proverb|literally|i\\.e\\.|meaning|in the sense of|pulling the wool|Russian proverb|or\\s+["\']|[^)]{0,40}\\bas cited\\b|[^)]{0,40}\\bper Lavrov\\b|interviewer|Medvedev rejects|follows immediately|the quiet withdrawal|the concessive opening)[^)]{0,200}\\)' + tail + '$', 'i'), '');
+    t = t.replace(new RegExp('(["\'»])\\s*\\([^)]{8,120}\\)' + tail + '$'), '$1');
+    t = t.replace(new RegExp('\\s+\\((?:[^)]{0,80}\\b(?:wool|proverb|literally|meaning|sense|idiom|expression|figuratively|i\\.e\\.)\\b[^)]{0,80})\\)' + tail + '$', 'i'), '');
+    t = t.replace(/["'»]+$/, '').replace(/[ \t]+$/, '');
+    if (t === prev) break;
+  }
+  return t.trim();
+}
+
+function colorize(root) {
+  root.querySelectorAll('p').forEach(el => {
+    if (/<strong>Translation:<\/strong>/i.test(el.innerHTML)) {
+      el.classList.add('line-en');
+      // strip analyst footnotes from displayed translation
+      el.innerHTML = el.innerHTML.replace(
+        /(<strong>Translation:<\/strong>\s*"?)([\s\S]+?)("?\s*)$/i,
+        (_, a, body, c) => a + cleanEnGloss(body.replace(/<[^>]+>/g, '')) + (c || '')
+      );
+    }
+  });
+  root.querySelectorAll('li').forEach(el => {
+    const t = el.childNodes[0]?.textContent?.trim() || '';
+    if ((t.startsWith('”') || t.startsWith('«') || t.startsWith('"') || t.startsWith('“'))
+        && /[А-яЁё]/.test(t)) {
+      el.classList.add('line-ru-quote');
+    }
+  });
+  root.querySelectorAll('h2').forEach(h => {
+    if (/Q&A/i.test(h.textContent)) h.classList.add('qa-theme');
+  });
+  root.querySelectorAll('p').forEach(p => {
+    const m = p.innerHTML.match(/^<strong>Keywords:<\/strong>\s*([\s\S]+)$/i);
+    if (!m) return;
+    const tags = m[1].split(',').map(s => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
+    if (!tags.length) return;
+    p.classList.add('kw-line');
+    p.innerHTML = tags.map(t =>
+      `<span class="kw-tag" role="button" tabindex="0" onclick="topicTagClick(event, this.textContent)">${t}</span>`
+    ).join('');
+  });
+
+  // Label structured quotes for mobile / clarity
+  root.querySelectorAll('.q-ru').forEach(el => { if (!el.dataset.lang) el.dataset.lang = 'RU'; });
+  root.querySelectorAll('.q-en').forEach(el => { if (!el.dataset.lang) el.dataset.lang = 'EN'; });
+  root.querySelectorAll('.s-ru').forEach(el => { if (!el.dataset.lang) el.dataset.lang = 'RU'; });
+  root.querySelectorAll('.s-en').forEach(el => { if (!el.dataset.lang) el.dataset.lang = 'EN'; });
+
+  const all = [...root.children];
+  const isRu = s => {
+    const cyr = (s.match(/[А-Яа-яЁё]/g) || []).length;
+    const lat = (s.match(/[A-Za-z]/g) || []).length;
+    return cyr > lat;
+  };
+  const firstTheme = all.findIndex(n => n.tagName === 'H2');
+  const ruMarker = all.findIndex((n, i) =>
+    i > firstTheme && (n.tagName === 'H1' || n.tagName === 'H2') && isRu(n.textContent)
+  );
+  const ruStart = ruMarker >= 0 && all[ruMarker].tagName === 'H2'
+    ? ruMarker
+    : all.findIndex((n, i) => i > ruMarker && n.tagName === 'H2');
+  if (firstTheme >= 0 && ruStart > firstTheme) {
+    let boundary = ruStart;
+    for (let i = ruStart - 1; i >= firstTheme; i--) {
+      if (all[i].tagName === 'HR') { boundary = i; break; }
+    }
+    const enNodes = all.slice(firstTheme, boundary);
+    const ruNodes = all.slice(ruStart);
+    const between = all.slice(boundary, ruStart);
+    const splitBlocks = nodes => {
+      const blocks = []; let cur = [];
+      nodes.forEach(n => {
+        if (n.tagName === 'H2') { if (cur.length) blocks.push(cur); cur = [n]; }
+        else cur.push(n);
+      });
+      if (cur.length) blocks.push(cur);
+      return blocks;
+    };
+    const enBlocks = splitBlocks(enNodes);
+    const ruBlocks = splitBlocks(ruNodes);
+    const grid = document.createElement('div');
+    grid.className = 'lang-grid';
+    const rows = Math.max(enBlocks.length, ruBlocks.length);
+    for (let i = 0; i < rows; i++) {
+      const ruCell = document.createElement('div');
+      ruCell.className = 'lang-cell lang-cell-ru';
+      (ruBlocks[i] || []).forEach(n => ruCell.appendChild(n));
+      const enCell = document.createElement('div');
+      enCell.className = 'lang-cell lang-cell-en';
+      (enBlocks[i] || []).forEach(n => enCell.appendChild(n));
+      grid.appendChild(ruCell);
+      grid.appendChild(enCell);
+    }
+    between.forEach(n => n.remove());
+    root.appendChild(grid);
+  }
+
+  // Gentle fade as the skeleton is replaced by real content.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'cubic-bezier(0.16,1,0.3,1)' });
+  }
+}
+
+window.addEventListener('popstate', () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('d');
+  const legacy = params.get('item');
+  readUrlFilters();
+  closeSuggest();
+  applyFilters();
+  const target = (id && document.querySelector(`.digest-item[data-id="${CSS.escape(id)}"]`))
+    || (legacy && document.querySelector(`.digest-item[data-rel="${CSS.escape(legacy)}"]`));
+  if (target) loadDigest(target, null, false);
+  else if (id) openById(id, { push: false });
+  else if (legacy) openRel(legacy, { push: false });
+  else showList();
+});
+
+document.getElementById('q').addEventListener('input', onSearchInput);
+document.getElementById('q').addEventListener('keydown', e => {
+  const box = document.getElementById('search-suggest');
+  const open = box && !box.hidden;
+  const opts = open ? [...box.children] : [];
+  if (e.key === 'ArrowDown' && opts.length) {
+    e.preventDefault();
+    suggestIndex = Math.min(opts.length - 1, suggestIndex + 1);
+    highlightSuggest();
+  } else if (e.key === 'ArrowUp' && opts.length) {
+    e.preventDefault();
+    suggestIndex = Math.max(0, suggestIndex - 1);
+    highlightSuggest();
+  } else if (e.key === 'Enter' && open && suggestIndex >= 0 && opts[suggestIndex]) {
+    e.preventDefault();
+    const label = opts[suggestIndex].querySelector('span')?.textContent;
+    if (label) pickSuggest(label);
+  } else if (e.key === 'Escape') {
+    if (open) { e.preventDefault(); closeSuggest(); }
+  }
+});
+document.getElementById('q').addEventListener('blur', () => {
+  setTimeout(closeSuggest, 120);
+});
+const matchChip = document.getElementById('search-match-chip');
+if (matchChip) {
+  matchChip.addEventListener('click', () => {
+    applySearchAsTopic(matchChip.dataset.topic || matchChip.textContent.replace(/^Topic:\s*/, ''));
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeWiki(); closeSuggest(); return; }
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  if (!document.activeElement.closest('.sidebar')) return;
+  const items = [...document.querySelectorAll('.digest-item')].filter(el => el.style.display !== 'none');
+  const cur = document.querySelector('.digest-item.active');
+  const idx = items.indexOf(cur);
+  const next = e.key === 'ArrowDown' ? items[idx + 1] : items[idx - 1];
+  if (next) { next.focus(); next.scrollIntoView({block: 'nearest'}); loadDigest(next); }
+  e.preventDefault();
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('navHidden')) document.body.classList.add('nav-hidden');
+  readUrlFilters();
+  bootDigestList();
+});
+</script>
+</body>
+</html>

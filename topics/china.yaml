@@ -1,0 +1,87 @@
+# Topic page definition: /topics/china/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: china
+kind: relations
+title_en: Russia and China
+title_ru: Россия и Китай
+scope_en: >-
+  What Russian officials say about China: the strategic partnership and summits,
+  trade, energy and payments, China's position on Ukraine, the United States and
+  the West, BRICS and the SCO, and security in Asia. Themes are included when
+  their heading names China; passing mentions inside other themes are left out.
+match:
+  title:
+    - '\bchin(a|ese)\b'
+    - 'beijing'
+    - 'xi jinping'
+    - '\bPRC\b'
+    - 'taiwan'
+    - 'hong kong'
+    - 'китай'
+    - 'китаем'
+    - 'пекин'
+    - 'си цзиньпин'
+    - '\bКНР\b'
+    - 'тайван'
+    - 'гонконг'
+  not_title:
+    - 'south china sea'
+    - 'южно-китайск'
+# One quote per theme on this broad topic; the rest are a click away in the summary.
+quotes_shown: 1
+threads:
+  - key: ukraine
+    en: China and the war in Ukraine
+    ru: Китай и конфликт на Украине
+    terms: ['ukrain', 'kiev', 'kyiv', 'peace plan', 'position paper', 'friends of peace', 'украин', 'киев',
+            'мирн\w* план', 'друзья мира']
+  - key: arms
+    en: Nuclear arms and strategic stability
+    ru: Ядерные вооружения и стратегическая стабильность
+    terms: ['nuclear', 'arms control', '\bSTART\b', 'strategic stability', 'missile', 'ядерн',
+            'контрол\w* над вооруж', '\bСНВ', 'стратегическ\w* стабильн', 'ракет']
+  - key: asia
+    en: Asia-Pacific security, Taiwan and Korea
+    ru: Безопасность в АТР, Тайвань и Корея
+    terms: ['taiwan', 'korea', '\bDPRK\b', 'japan', 'asia-pacific', 'indo-pacific', 'aukus', 'asean', 'mongolia',
+            'тайван', 'коре', '\bКНДР\b', 'япон', 'азиатско-тихоокеан', 'индо-тихоокеан', 'асеан', 'монгол']
+  - key: west
+    en: China, the United States and the West
+    ru: Китай, США и Запад
+    terms: ['united states', '\bU\.?S\.?\b', 'americ', 'washington', 'trump', 'biden', 'containment', 'tariff',
+            '\bNATO\b', 'western', 'the west', 'europe', '\bEU\b', '\bСША\b', 'америк', 'вашингтон', 'трамп',
+            'байден', 'сдерживан', 'тариф', 'запад', '\bНАТО\b', 'европ']
+  - key: economy
+    en: Trade, energy and payments
+    ru: Торговля, энергетика и расчёты
+    terms: ['trade', 'econom', 'energy', '\bgas\b', '\boil\b', 'power of siberia', 'pipeline', 'payment', 'yuan',
+            'ruble', 'rouble', 'national currenc', 'invest', 'business', 'agricultur', 'торгов', 'экономи', 'энерг',
+            '\bгаз', 'нефт', 'сила сибири', 'газопровод', 'расч[её]т', 'юан', 'рубл', 'национальн\w* валют',
+            'инвест', 'бизнес', 'сельск']
+  - key: multilateral
+    en: BRICS, the SCO and the UN
+    ru: БРИКС, ШОС и ООН
+    terms: ['brics', '\bSCO\b', 'shanghai', 'united nations', '\bUN\b', 'security council', 'eurasian',
+            'belt and road', 'greater eurasia', 'multipolar', 'g20', 'брикс', '\bШОС\b', 'шанхайск', '\bООН\b',
+            'совет\w* безопасност', 'евразийск', 'пояс', 'многополяр']
+  - key: partnership
+    en: Partnership, summits and visits
+    ru: Партнёрство, саммиты и визиты
+    terms: ['partnership', 'strategic', 'summit', 'xi jinping', 'visit', 'treaty', 'friendship', 'anniversary',
+            'relations', 'cooperation', 'партн[её]рств', 'стратегическ', 'саммит', 'си цзиньпин', 'визит',
+            'договор', 'дружб', 'годовщин', 'отношени', 'сотрудничеств']
+pins:
+  - digest: 5f5c3ec7ec   # Putin, Q&A, 2026-11-19
+    ru: 'Прежде всего, и мы всё время говорим, и я'
+  - digest: b8f7d2823e   # Lavrov, Interview, 2026-06-05
+    ru: 'Россия и Китай возглавили движение в пользу утверждения основ'
+  - digest: 600c13fc59   # Lavrov, Q&A, 2026-06-24
+    ru: 'Это подтверждается российско-китайскими отношениями, в частности отношениями всеобъемлющего партнёрства'
+  - digest: 121c6a3ca6   # Lavrov, Q&A, 2026-11-17
+    ru: 'Китайский представитель очень жёстко объяснял всем, какие риски кроются'
+  - digest: 1e20229e15   # Zakharova, Briefing, 2026-06-19
+    ru: 'В данных вопросах Москва и Пекин являются действительно принципиальными'
+exclude:
+  - {digest: b5861612eb, theme: 11}  # Russia-Belarus Union State trade
+  - {digest: df8cabd79a, theme: 1}   # China-Nepal glacier flood (condolences)

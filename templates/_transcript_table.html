@@ -1,0 +1,107 @@
+{% set en_any = transcript.rows|selectattr("en")|list|length > 0 %}
+{# Full transcript: the Russian original beside its English translation. Never digest summaries. #}
+{% set ns = namespace(note='') %}
+{% if transcript.ru_tier == 'official_text' and transcript.ru_source_kind != 'official' %}
+  {% set ns.note = 'Russian: text filed as an official stenogram, but its source was not recorded.' %}
+{% elif transcript.ru_tier == 'official_text' and transcript.partial_official %}
+  {% set ns.note = 'Official transcript — covers part of the recording. The full recording text is below the table.' %}
+{% elif transcript.ru_tier == 'official_text' %}
+  {% set ns.note = 'Russian: official stenogram.' %}
+{% elif transcript.ru_tier == 'whisper_asr' and transcript.whisper_review.decision == 'shown_pending_audio_check' %}
+  {% set ns.note = 'Russian: machine transcription of the recording (Whisper), kept over defective captions; filler and repetitions are flagged, and the flagged intervals have not been checked against the audio.' %}
+{% elif transcript.ru_tier == 'whisper_asr' %}
+  {% set ns.note = 'Russian: machine transcription of the recording (Whisper), not an official stenogram; screened against captions or reviewed, not checked against the audio.' %}
+{% elif transcript.ru_tier == 'whisper_unreviewed' %}
+  {% set ns.note = 'Russian: machine transcription of the recording (Whisper) that has not been screened or reviewed.' %}
+{% elif transcript.ru_tier == 'cached_text_unlabelled' %}
+  {% set ns.note = 'Russian: text cached from the source page; its origin was not recorded.' %}
+{% elif transcript.ru_tier == 'auto_captions' %}
+  {% set ns.note = 'Russian: YouTube auto-captions, not a proper transcript.' %}
+{% elif transcript.ru_tier == 'roundup' %}
+  {% set ns.note = 'Russian: section index of a roundup, not a stenogram.' %}
+{% endif %}
+{% if transcript.whisper_filler %}
+  {% set ns.note = ns.note ~ (' ' if ns.note else '') ~ 'Whisper inserted subtitle-style filler in ' ~ transcript.whisper_filler ~ ' place' ~ ('s' if transcript.whisper_filler != 1 else '') ~ ', marked […]; it often covers silence or applause, and whether speech is missing there has not been checked.' %}
+{% endif %}
+{% if transcript.whisper_repetitions %}
+  {% set ns.note = ns.note ~ (' ' if ns.note else '') ~ transcript.whisper_repetitions ~ ' repeated phrase' ~ ('s' if transcript.whisper_repetitions != 1 else '') ~ ' may be genuine or a Whisper loop and ' ~ ('have' if transcript.whisper_repetitions != 1 else 'has') ~ ' not been checked against the recording.' %}
+{% endif %}
+{% if transcript.en_mode == 'house_translation' %}
+  {% set ns.note = ns.note ~ (' ' if ns.note else '') ~ 'English: house translation where present.' %}
+{% elif not en_any %}
+  {% set ns.note = ns.note ~ (' ' if ns.note else '') ~ 'This transcript is in Russian only. The English is on the Summary tab.' %}
+{% elif transcript.en_mode == 'digest_gloss' %}
+  {% set ns.note = ns.note ~ (' ' if ns.note else '') ~ 'The English text has only the theme summaries and quote translations from the summary.' %}
+{% elif transcript.has_en %}
+  {% set ns.note = ns.note ~ (' ' if ns.note else '') ~ 'English is listed after the Russian' ~ (': ' ~ transcript.en_source_label if transcript.en_source_label else '') ~ '. Its passages have not been matched to the Russian.' %}
+{% endif %}
+{% if ns.note %}
+<div class="transcript-sources">
+  <p class="transcript-note">{{ ns.note }}</p>
+</div>
+{% endif %}
+
+{% if transcript.themes_nav %}
+<nav class="theme-toc{% if transcript.themes_nav|length > 6 %} is-collapsed{% endif %}" aria-label="Themes located in this transcript">
+  <div class="toc-chips">
+    {% for t in transcript.themes_nav %}
+    <button type="button" class="toc-chip" title="{{ t.title_en }}"
+            onclick="var e=document.getElementById('{{ t.anchor }}');var n=this.closest('.theme-toc');n.querySelector('.toc-more')&&toggleThemeToc(n.querySelector('.toc-more'));if(e)e.scrollIntoView({block:'start'})">{{ t.n }}. {{ t.title_en }}</button>
+    {% endfor %}
+  </div>
+  {% if transcript.themes_nav|length > 6 %}
+  <button type="button" class="toc-more" aria-expanded="false" onclick="toggleThemeToc(this)">
+    <span class="toc-label">{{ transcript.themes_nav|length }} themes</span> <span class="toc-caret" aria-hidden="true">▸</span>
+  </button>
+  {% endif %}
+</nav>
+{% endif %}
+
+<table class="tr-table{{ '' if en_any else ' ru-only' }}" aria-label="Bilingual transcript">
+  <thead>
+    <tr>
+      <th scope="col">Русский</th>
+      <th scope="col">English</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in transcript.rows %}
+    {% if row.theme_start %}
+    <tr class="tr-theme-head" id="tr-theme-{{ row.theme_n }}">
+      <td colspan="2" class="tr-theme-label">
+        <span class="tr-theme-num">{{ row.theme_n }}</span>
+        {{ row.theme_title_en }}
+      </td>
+    </tr>
+    {% endif %}
+    <tr id="tr-row-{{ loop.index0 }}"{% if row.theme_start %} class="tr-theme-first"{% endif %}>
+      <td class="tr-ru" lang="ru">
+        {% if row.ru %}
+          {% if row.ru.speaker %}<span class="tr-speaker">{{ row.ru.speaker }}:</span> {% endif %}{{ row.ru.text }}
+        {% elif row.en %}
+          <small>Matching Russian passage has not been identified</small>
+        {% endif %}
+      </td>
+      <td class="tr-en{% if not row.en %} tr-none{% endif %}{% if row.en and row.en.kind == 'gloss' %} tr-en-gloss{% endif %}" lang="en">
+        {% if row.en %}
+          {% if row.en.kind == 'generated' %}<small>House translation</small><br>{% elif row.en.kind == 'unaligned' %}<small>Not matched to a Russian passage</small><br>{% elif row.en.kind == 'gloss' %}<small>Theme summary</small><br>{% elif row.en.kind == 'quote' %}<small>Selected quote translation</small><br>{% endif %}
+          {% if row.en.speaker %}<span class="tr-speaker">{{ row.en.speaker }}:</span> {% endif %}{{ row.en.text }}
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if transcript.recording %}
+<details class="recording-text">
+  <summary>Full recording —
+    {% if transcript.recording.tier.startswith('whisper') %}machine transcription (Whisper){% if transcript.recording.filler %}; {{ transcript.recording.filler }} filler insertion{{ 's' if transcript.recording.filler != 1 }} marked […], otherwise unedited{% else %}, unedited{% endif %}{% if transcript.recording.tier == 'whisper_unreviewed' %}, not screened or reviewed{% endif %}
+    {% elif transcript.recording.tier == 'auto_captions' %}YouTube auto-captions, unedited
+    {% else %}cached text, origin not recorded
+    {% endif %}</summary>
+  <div lang="ru">
+    {% for p in transcript.recording.paragraphs %}<p>{{ p }}</p>{% endfor %}
+  </div>
+</details>
+{% endif %}

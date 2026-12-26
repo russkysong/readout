@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ fm.get('title', 'Summary') }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/readout.css">
+<style>
+  /* Standalone digest page: single column reading, no app shell */
+  html, body { height: auto; overflow: visible; }
+  /* readout.css makes body a flex column for the app shell; that shrinks the
+     auto-margined article to a few words wide here, so reset it like /t/ does. */
+  body { background: var(--bg-read); display: block; }
+  .standalone { max-width: 1120px; margin: 0 auto; padding: 40px 28px 80px; font-family: var(--font-read); }
+</style>
+</head>
+<body>
+{% include "_bar.html" %}
+<article class="standalone" id="digest-content">
+  <h1 class="digest-heading">{{ fm.get('title_en') or fm.get('title', 'Summary') }}</h1>
+  <div class="digest-meta">
+  {% if fm.get('who') %}<span>{{ fm.get('who') }}</span>{% endif %}
+  {% if fm.get('format_label') %}<span>{{ fm.get('format_label') }}</span>{% endif %}
+  {% if fm.get('date') %}<span>{{ fm.get('date')|day }}</span>{% endif %}
+  {% if fm.get('duration') %}<span>{{ fm.get('duration') }}</span>{% endif %}
+    {% if fm.get('official') %}
+    <span class="meta-chip"><a href="{{ fm.get('official') }}" target="_blank" rel="noopener">Source</a></span>
+    {% if fm.get('source') and fm.get('source') != fm.get('official') %}
+    <span class="meta-chip"><a href="{{ fm.get('source') }}" target="_blank" rel="noopener">Video</a></span>
+    {% endif %}
+    {% elif fm.get('source') %}
+    <span class="meta-chip"><a href="{{ fm.get('source') }}" target="_blank" rel="noopener">Source</a></span>
+    {% endif %}
+    {% if has_transcript and id and not transcript %}
+    <a class="transcript-btn" href="/t/{{ id }}" target="_blank" rel="noopener">Full transcript</a>
+    {% endif %}
+    {% for p in fm.get('pair_links') or [] %}
+    <span class="meta-chip pair-chip"><a href="/d/{{ p.id }}">{{ p.label }}</a></span>
+    {% endfor %}
+  </div>
+  {% if fm.get('keywords') %}
+  <div class="digest-kw">
+    {% for kw in fm.get('keywords','').split(',') %}{% set k = kw.strip() %}{% if k %}
+    <span>{{ k }}</span>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+  {% if transcript %}
+  <div class="readout" data-view="summary">
+  {% include '_readout_tabs.html' %}
+  <section class="readout-panel panel-summary">
+  {% include '_digest_summary.html' %}
+  </section>
+  <section class="readout-panel panel-transcript transcript-bilingual">
+    {% include '_transcript_table.html' %}
+  </section>
+  </div>
+  {% else %}
+  {% include '_digest_summary.html' %}
+  {% endif %}
+</article>
+{% include '_footer.html' %}
+<script>
+function toggleThemeToc(btn) {
+  const nav = btn.closest('.theme-toc');
+  if (!nav) return;
+  const collapsed = nav.classList.toggle('is-collapsed');
+  const n = nav.querySelectorAll('.toc-chip').length;
+  const caret = btn.querySelector('.toc-caret');
+  const label = btn.querySelector('.toc-label');
+  btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  if (caret) caret.textContent = collapsed ? '▸' : '▾';
+  if (label) label.textContent = n + ' themes';
+}
+if (new URLSearchParams(location.search).get('tab') === 'transcript') document.querySelector('[data-tab="transcript"]')?.click();
+</script>
+</body>
+</html>

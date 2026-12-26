@@ -1,0 +1,76 @@
+# Topic page definition: /topics/ai/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: ai
+kind: theme
+title_en: Artificial intelligence
+title_ru: Искусственный интеллект
+scope_en: >-
+  What Russian officials say about artificial intelligence: national models and
+  technological sovereignty, AI in the economy, science and government, energy
+  for data centres, international rules at the UN and BRICS, and the risks.
+  Themes are included when their heading is about AI; passing mentions inside
+  other themes are left out.
+match:
+  # Case-insensitive patterns tested against each theme's EN and RU title.
+  title:
+    - 'искусственн\w* интеллект'
+    - 'нейросет'
+    - 'artificial intelligence'
+    - 'neural net'
+    - 'machine learning'
+    - 'машинн\w* обучени'
+    - 'языков\w* модел'
+    - 'language model'
+  # Case-sensitive (acronyms).
+  title_exact:
+    - '\bAI\b'
+    - '\bИИ\b'
+# Each theme goes to the thread with the most term hits (title hits count 3, summary hits 1).
+threads:
+  - key: rules
+    en: International rules and cooperation
+    ru: Международные правила и сотрудничество
+    terms: ['governance', 'regulat', 'convention', '\bUN\b', 'united nations', 'brics', 'pax silica',
+            'international', 'world organisation', 'alliance', 'регулир', 'оон', 'брикс', 'международ',
+            'conference', 'cooperation', 'partners', 'eaeu', 'еаэс', 'diplomat', 'diplomac', 'global south']
+  - key: military
+    en: Military and security
+    ru: Военное применение и безопасность
+    terms: ['military', 'weapon', 'defen[cs]e', 'unmanned', 'drone', 'security', 'cyber', 'военн', 'оруж',
+            'беспилот', 'безопасн']
+  - key: sovereignty
+    en: Sovereignty and national models
+    ru: Суверенитет и отечественные модели
+    terms: ['sovereign', 'national ai', 'national model', 'independen', 'foreign neural', 'leadership',
+            'суверен', 'отечествен', 'независим', 'лидерств']
+  - key: economy
+    en: Economy, science and government
+    ru: Экономика, наука и госуправление
+    terms: ['econom', 'productiv', 'industr', 'scien', 'research', 'chemistr', 'material', 'energy',
+            'infrastructure', 'data cent', 'public administration', 'state governance', 'appeals', 'direct line',
+            'digitali', 'education', 'human capital', 'creative', 'national development', 'prize', 'health',
+            'medic', 'social', 'hardware', 'invest', 'procurement', 'market', 'service', 'экономи', 'наук',
+            'энерг', 'цифровиз', 'образован', 'госуправ', 'здравоохр', 'медицин']
+  - key: risks
+    en: Risks, ethics and people
+    ru: Риски, этика и человек
+    terms: ['risk', 'ethic', 'value', 'human', 'generation', 'strong ai', 'reasoning', 'threat', 'employ',
+            'jobs', 'disrupt', 'monopol', 'риск', 'этик', 'ценност', 'человек', 'угроз', 'занятост']
+# Pinned key lines: a digest id (as in /d/<id>/) and the first words of the RU quote.
+# Picked from single-speaker events only, so the speaker shown is the one who said it.
+pins:
+  - digest: 4dbae7f9a5   # Putin, AI Journey, 2025-11-19
+    ru: Критическую зависимость от чужих систем мы не можем допустить
+  - digest: 36717d955d   # Putin, Valdai, 2024-11-08
+    ru: И действительно, искусственный интеллект в России должен обучаться на российских данных
+  - digest: d2fe4fa313   # Lavrov, RBC interview, 2026-08-28
+    ru: Китайский проект … открыт для всех
+  - digest: 09c567a55b   # Putin, Direct Line, 2025-12-19
+    ru: Мы ничего не запрещаем, мы просто требуем исполнения наших законов
+  - digest: 4dbae7f9a5   # Putin, AI Journey, 2025-11-19
+    ru: Мы не можем позволить того, чтобы в нашей стране образовалась такая группа суперинтеллектуалов
+  - digest: 4dbae7f9a5   # Putin, AI Journey, 2025-11-19
+    ru: Это серьёзная задача, но она решаемая для нас
+# Themes to leave out even though their title matches: {digest: <id>, theme: <n>}.
+exclude: []

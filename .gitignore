@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Digests and everything the scripts generate
+digests/
+output/
+logs/
+rejected/
+backfill_transcripts/
+.cache_ytdlp/
+.cache_whisper/
+state*.json
+topics.json
+keyword-map.json
+*.log
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/

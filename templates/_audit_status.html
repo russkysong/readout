@@ -1,0 +1,14 @@
+{% if audit %}
+{% set check_label = 'content changed; recheck pending' if audit.stale else {'checked': 'passed', 'repaired': 'passed after repair', 'unresolved': 'unresolved', 'unchecked': 'no source to check'}.get(audit.status, audit.status) %}
+{% set review_label = {'reviewed': 'reviewed', 'issues_found': 'issues found'}.get(audit.semantic_review, 'not yet reviewed') %}
+{% set status_label = 'Review pending' %}
+{% if audit.status == 'unresolved' or audit.semantic_review == 'issues_found' %}
+{% set status_label = 'Review required' %}
+{% elif not audit.stale and audit.status in ('checked', 'repaired') and audit.semantic_review == 'reviewed' %}
+{% set status_label = 'Reviewed' %}
+{% endif %}
+<span class="meta-chip audit-chip audit-{{ audit.status }}"
+      title="Source check: {{ check_label }}. Translation review: {{ review_label }}.">
+  {{ status_label }}
+</span>
+{% endif %}

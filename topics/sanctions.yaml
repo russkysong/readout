@@ -1,0 +1,88 @@
+# Topic page definition: /topics/sanctions/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: sanctions
+kind: theme
+title_en: Sanctions
+title_ru: Санкции
+scope_en: >-
+  What Russian officials say about sanctions: Western packages and their effect on
+  Russia's economy, frozen assets and confiscation, oil, gas and the price cap,
+  secondary sanctions on third countries, sanctions on sport, culture and people,
+  and unilateral measures against international law. Themes are included when
+  their heading is about sanctions; passing mentions inside other themes are left out.
+match:
+  title:
+    - 'sanction'
+    - 'санкци'
+    - 'restrictive measures'
+    - 'ограничительн\w* мер'
+    - 'embargo'
+    - 'эмбарго'
+    - 'price cap'
+    - 'потол\w* цен'
+    - 'frozen asset'
+    - 'assets? freez'
+    - 'заморож\w* актив'
+    - 'confiscat'
+    - 'конфиск'
+# One quote per theme on this broad topic; the rest are a click away in the summary.
+quotes_shown: 1
+threads:
+  - key: assets
+    en: Frozen assets and confiscation
+    ru: Замороженные активы и конфискация
+    terms: ['asset', 'reserve', 'freez', 'frozen', 'confiscat', 'euroclear', 'reparation', 'theft', 'актив',
+            'резерв', 'заморож', 'конфиск', 'евроклир', 'репарац', 'воровств', 'кража']
+  - key: energy
+    en: Oil, gas and the price cap
+    ru: Нефть, газ и потолок цен
+    terms: ['\boil\b', '\bgas\b', 'energy', 'price cap', 'pipeline', 'nord stream', 'tanker', 'shadow fleet',
+            'нефт', '\bгаз', 'энерг', 'потол\w* цен', 'газопровод', 'северн\w* поток', 'танкер', 'теневой флот']
+  - key: secondary
+    en: Secondary sanctions and third countries
+    ru: Вторичные санкции и третьи страны
+    terms: ['secondary', 'third countr', 'china', 'india', 'turkey', 'tariff', 'extraterritorial', 'вторичн',
+            'трет\w* стран', 'китай', 'инди[яиюе]', 'турци', 'тариф', 'экстерриториальн']
+  - key: people
+    en: Sport, culture, media and people
+    ru: Спорт, культура, СМИ и люди
+    terms: ['sport', 'olympi', 'culture', 'athlete', 'visa', 'journalist', 'media', 'humanitarian', 'food',
+            'medicine', 'children', 'спорт', 'олимпи', 'культур', 'спортсмен', '\bвиз', 'журналист', '\bСМИ\b',
+            'гуманитарн', 'продовол', 'медицин', 'дет']
+  - key: law
+    en: Unilateral sanctions and international law
+    ru: Односторонние санкции и международное право
+    terms: ['unilateral', 'illegitimate', 'illegal', 'international law', 'security council', 'united nations',
+            '\bUN\b', 'wto', 'односторонн', 'нелегитимн', 'незаконн', 'международн\w* прав', 'совет\w* безопасност',
+            '\bООН\b', '\bВТО\b']
+  - key: economy
+    en: Effects on Russia's economy
+    ru: Последствия для экономики России
+    terms: ['econom', 'import substitution', 'growth', 'inflation', 'business', 'compan', 'self-reliance',
+            'technolog', 'financ', 'payment', 'swift', 'экономи', 'импортозамещ', 'рост', 'инфляц', 'бизнес',
+            'компани', 'технолог', 'финанс', 'платеж', 'платёж', '\bSWIFT\b']
+  - key: why
+    en: Containment, and why sanctions fail
+    ru: Сдерживание и почему санкции не работают
+    terms: ['contain', 'regime change', 'fail', 'do not work', "don't work", 'isolation', 'blackmail', 'pressure',
+            '\btool\b', 'instrument', 'history of', 'sovereignty', 'сдерживан', 'смен\w* режим', 'провал',
+            'не работа', 'изоляц', 'шантаж', 'давлени', 'инструмент', 'истори', 'суверенитет']
+  - key: west
+    en: Sanctions packages and the West
+    ru: Санкционные пакеты и Запад
+    terms: ['package', '\bEU\b', 'european union', 'brussels', 'united states', '\bU\.?S\.?\b', 'washington',
+            'britain', 'london', 'trump', 'biden', 'пакет', 'евросоюз', '\bЕС\b', 'брюссел', '\bСША\b', 'вашингтон',
+            'британ', 'лондон', 'трамп', 'байден']
+pins:
+  - digest: 650f07f07f   # Putin, Briefing, 2026-09-11
+    ru: 'В отношении России введено более 30 тысяч санкций. Это'
+  - digest: cb05c87015   # Putin, Briefing, 2026-11-18
+    ru: 'Да, санкции, тарифы, экспортные ограничения все еще имеют сдерживающий'
+  - digest: 1e20229e15   # Zakharova, Briefing, 2026-06-19
+    ru: 'Если, как они сказали, российская экономика разрушена, зачем возникает'
+  - digest: e95ce2caca   # Lavrov, Briefing, 2026-09-16
+    ru: 'Все санкции, которые Байден вводил без исключения, продлеваются администрации'
+  - digest: df8cabd79a   # Zakharova, Briefing, 2026-08-27
+    ru: 'Россия категорически не приемлет практику применения односторонних незаконных принудительных'
+exclude: []

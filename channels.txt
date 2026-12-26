@@ -1,0 +1,6 @@
+# YouTube channels to follow.
+# Format: <channel_id> <slug>
+# The slug starts the file name in digests/. Comment out a line with # to disable it.
+
+# Ministry of Foreign Affairs of Russia
+UCrVo0BXjIUlZ-YylYF8oNxg mfa

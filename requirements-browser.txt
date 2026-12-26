@@ -1,0 +1,2 @@
+# Only for reading mid.ru and kremlin.ru pages
+invisible-playwright @ git+https://github.com/feder-cr/invisible_playwright.git

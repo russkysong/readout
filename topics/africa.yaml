@@ -1,0 +1,113 @@
+# Topic page definition: /topics/africa/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: africa
+kind: relations
+title_en: Russia and Africa
+title_ru: Россия и Африка
+scope_en: >-
+  What Russian officials say about Africa: the Russia–Africa summits, security
+  and the Sahel, grain, energy and trade, colonialism and the West, and Africa's
+  place in the UN and global governance. Themes are included when their heading
+  names Africa, the African Union, the Sahel or a country south of the Sahara;
+  passing mentions inside other themes are left out.
+match:
+  title:
+    - 'africa'
+    - 'африк'
+    - '\bsahel'
+    - 'сахел'
+    - '\bmali\b'
+    - 'burkina'
+    - '\bniger\b'
+    - 'nigeria'
+    - 'sudan'
+    - 'ethiopia'
+    - 'eritrea'
+    - 'somalia'
+    - 'kenya'
+    - 'uganda'
+    - 'tanzania'
+    - 'mozambique'
+    - 'angola'
+    - 'congo'
+    - 'cameroon'
+    - '\bchad\b'
+    - 'guinea'
+    - 'senegal'
+    - 'zimbabwe'
+    - 'namibia'
+    - 'madagascar'
+    - '\bмали\b'
+    - 'буркина'
+    - '\bнигер\b'
+    - 'нигери'
+    - 'судан'
+    - 'эфиопи'
+    - 'эритре'
+    - 'сомали'
+    - '\bкени[яиюей]'
+    - 'уганд'
+    - 'танзани'
+    - 'мозамбик'
+    - '\bангол'
+    - 'конго'
+    - 'камерун'
+    - '\bчад\b'
+    - 'гвине'
+    - 'сенегал'
+    - 'зимбабв'
+    - 'намиби'
+    - 'мадагаскар'
+  not_title:
+    - 'papua'
+    - 'папуа'
+    - 'middle east and north africa'
+    - 'ближн\w* восток\w* и северн\w* африк'
+# One quote per theme on this broad topic; the rest are a click away in the summary.
+quotes_shown: 1
+threads:
+  - key: security
+    en: Security, terrorism and the Sahel
+    ru: Безопасность, терроризм и Сахель
+    terms: ['security', 'terror', 'sahel', 'military', 'coup', 'wagner', 'africa corps', 'instructor', 'conflict',
+            'mali', 'burkina', '\bniger\b', 'central african', 'sudan', 'libya', 'безопасн', 'террор', 'сахел',
+            'военн', 'переворот', 'вагнер', 'африканск\w* корпус', 'инструктор', 'конфликт', 'мали', 'буркина',
+            'нигер\b', 'центральноафрикан', 'судан', 'ливи']
+  - key: colonial
+    en: Colonialism and the West
+    ru: Колониализм и Запад
+    terms: ['colonial', 'neocolonial', 'western', 'the west', 'france', 'french', 'united states', '\bU\.?S\.?\b',
+            'sanction', 'pressure', 'колониал', 'запад', 'франци', 'француз', '\bСША\b', 'санкци', 'давлен']
+  - key: global
+    en: Africa in the UN and global governance
+    ru: Африка в ООН и глобальном управлении
+    terms: ['security council', 'reform', 'united nations', '\bUN\b', 'g20', 'brics', 'african union', '\bAU\b',
+            'global governance', 'multipolar', 'global south', 'совет\w* безопасност', 'реформ', '\bООН\b', 'g20',
+            'брикс', 'африканск\w* союз', 'многополяр', 'глобальн\w* юг']
+  - key: economy
+    en: Grain, energy, trade and development
+    ru: Зерно, энергетика, торговля и развитие
+    terms: ['trade', 'econom', 'grain', 'food', 'fertili[sz]', 'wheat', 'energy', 'nuclear', 'invest', 'debt',
+            'mining', 'infrastructure', 'торгов', 'экономи', 'зерн', 'продовол', 'удобрен', 'пшениц', 'энерг',
+            'атомн', 'инвест', 'долг', 'инфраструктур']
+  - key: ties
+    en: Embassies, visits, education and culture
+    ru: Посольства, визиты, образование и культура
+    terms: ['embass', 'visit', 'education', 'student', 'scholarship', 'culture', 'humanitarian', 'media',
+            'посольств', 'визит', 'образован', 'студент', 'культур', 'гуманитарн', '\bСМИ\b']
+  - key: summit
+    en: Russia–Africa summits and partnership
+    ru: Саммиты Россия — Африка и партнёрство
+    terms: ['summit', 'forum', 'partnership', 'sochi', 'ministerial conference', 'relations', 'cooperation',
+            'саммит', 'форум', 'партн[её]рств', 'сочи', 'министерск\w* конференц', 'отношени', 'сотрудничеств']
+pins:
+  - digest: 5dade4d045   # Lavrov, Briefing, 2026-04-08
+    ru: 'Считаю, что правы те, кто называют нынешний период «вторым'
+  - digest: d1d26ab700   # Lavrov, Q&A, 2026-06-19
+    ru: 'С самого начала деколонизации главным мотором этого процесса был'
+  - digest: 2be21cf2f2   # Lavrov, Meeting, 2026-06-11
+    ru: 'За последние годы было открыто более десятка посольств. Всего'
+  - digest: cedd13b4ad   # Lavrov, Briefing, 2026-05-15
+    ru: 'Твердо выступаем за расширение представленности государств Мирового большинства в'
+exclude: []

@@ -1,0 +1,54 @@
+# Topic page definition: /topics/arctic/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: arctic
+kind: theme
+title_en: The Arctic
+title_ru: Арктика
+scope_en: >-
+  What Russian officials say about the Arctic: the Northern Sea Route and
+  icebreakers, oil, gas and the development of the North, military security and
+  NATO's northern expansion, and the Arctic Council and science. Themes are
+  included when their heading names the Arctic or the Northern Sea Route;
+  passing mentions inside other themes are left out.
+match:
+  title:
+    - 'arctic'
+    - 'арктик'
+    - 'northern sea route'
+    - 'севморпут'
+    - 'северн\w* морск\w* пут'
+threads:
+  - key: security
+    en: Security, NATO and the military
+    ru: Безопасность, НАТО и военные
+    terms: ['security', 'military', '\bNATO\b', 'militari', 'finland', 'sweden', 'norway', 'greenland', 'fleet',
+            'безопасн', 'военн', '\bНАТО\b', 'милитари', 'финлянд', 'швец', 'норвег', 'гренланд', 'флот']
+  - key: route
+    en: The Northern Sea Route and icebreakers
+    ru: Северный морской путь и ледоколы
+    terms: ['northern sea route', 'shipping', 'transit', 'icebreaker', 'navigation', 'logistic', 'cargo',
+            'севморпут', 'северн\w* морск\w* пут', 'ледокол', 'судоходств', 'навигац', 'транзит', 'логист', 'груз']
+  - key: council
+    en: The Arctic Council, science and climate
+    ru: Арктический совет, наука и климат
+    terms: ['arctic council', 'scien', 'research', 'climate', 'environment', 'ecolog', 'arctic states',
+            'арктическ\w* совет', 'наук', 'исследован', 'климат', 'экологи', 'арктическ\w* государств']
+  - key: development
+    en: Energy, resources and developing the North
+    ru: Энергетика, ресурсы и развитие Севера
+    terms: ['\boil\b', '\bgas\b', '\bLNG\b', 'resource', 'energy', 'development', 'invest', 'port', 'murmansk',
+            'yamal', 'indigenous', 'people', 'нефт', '\bгаз', '\bСПГ\b', 'ресурс', 'энерг', 'развит', 'инвест',
+            'порт', 'мурманск', 'ямал', 'коренн', 'населени']
+pins:
+  - digest: adcb16d6a4   # Lavrov, Briefing, 2014-10-20
+    ru: 'Арктика - это территория диалога это именно тот лозунг'
+  - digest: eb32c05313   # Lavrov, Interview, 2012-11-08
+    ru: 'Это будет сигналом к милитаризации Арктики, чего нужно избегать'
+  - digest: 2c24a028ad   # Lavrov, Briefing, 2025-12-10
+    ru: 'Западные члены... понимают тупиковость линии на развал арктического совета'
+  - digest: cb05c87015   # Putin, Briefing, 2026-11-18
+    ru: 'Новый этап развития макрорегиона начнется 1 января 2027 года.'
+  - digest: 5dade4d045   # Lavrov, Briefing, 2026-04-08
+    ru: 'В контексте решения государственных задач по развитию Северного морского'
+exclude: []

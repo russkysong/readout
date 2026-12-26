@@ -1,0 +1,18 @@
+# More YouTube channels, added to the default channels.txt run.
+# Format: <channel_id> <slug>
+# Only talks by Putin, Lavrov and the other tracked speakers that pass the length floor are
+# kept from these channels. Comment out a line with # to disable it.
+# To find a channel id: yt-dlp --print "%(channel_id)s %(channel)s" --playlist-end 1 <url>
+
+# United Nations, @unitednations
+UC5O114-PQNYkurlTg6hekZw un
+# UN News in Russian (Служба новостей ООН)
+UCO1Sb-zzUPe4RGOT_3NIJyQ un_ru
+# St. Petersburg International Economic Forum, @SPIEF
+UCnVaMIzy4YxhWeUAQ2hGiyg spief
+# Government of Russia, @pravitelstvorf
+UCYU2x_Ou168vbWcgH0c8t-g government
+# Bank of Russia
+UC9uayMAC_wWlEh96vCKq1Jw cbr
+# Komsomolskaya Pravda, @kpru
+UCSK57JMV0OJL1C7V-YOEVkQ kp

@@ -1,0 +1,68 @@
+# Topic page definition: /topics/india/
+# A digest theme joins this topic when its EN or RU title matches `match`.
+# Quotes are the RU/EN pairs already in that theme; nothing is re-translated.
+slug: india
+kind: relations
+title_en: Russia and India
+title_ru: Россия и Индия
+scope_en: >-
+  What Russian officials say about India: the "special and privileged strategic
+  partnership", trade, oil and payments in national currencies, defence
+  cooperation, India and China, BRICS, the SCO and the G20, and Western pressure
+  on New Delhi. Themes are included when their heading names India; passing
+  mentions inside other themes are left out.
+match:
+  title:
+    - '\bindia'
+    - 'new delhi'
+    - '\bmodi\b'
+    - '\bинди[яиюе]'
+    - 'индией'
+    - 'индийск'
+    - 'нью-дели'
+    - '\bмоди\b'
+threads:
+  - key: china
+    en: India, China and the RIC format
+    ru: Индия, Китай и формат РИК
+    terms: ['china', 'chinese', '\bRIC\b', 'troika', 'pakistan', 'kashmir', 'border', 'китай', '\bРИК\b',
+            'тройк', 'пакистан', 'кашмир', 'границ']
+  - key: west
+    en: India, the United States and the West
+    ru: Индия, США и Запад
+    terms: ['united states', '\bU\.?S\.?\b', 'americ', 'washington', 'trump', 'tariff', 'sanction', 'pressure',
+            'western', 'the west', 'indo-pacific', '\bquad\b', '\bСША\b', 'америк', 'трамп', 'тариф', 'санкци',
+            'давлен', 'запад', 'индо-тихоокеан']
+  - key: defence
+    en: Defence, space and technology
+    ru: Оборона, космос и технологии
+    terms: ['defen[cs]e', 'military', 'weapon', 'S-400', 'brahmos', '\barms\b', 'technolog', 'space', 'su-57',
+            'военн', 'оборон', 'оруж', 'С-400', 'технолог', 'космос']
+  - key: economy
+    en: Trade, oil, payments and transport corridors
+    ru: Торговля, нефть, расчёты и транспортные коридоры
+    terms: ['trade', 'econom', '\boil\b', 'energy', 'rupee', 'payment', 'national currenc', 'corridor',
+            'north-south', 'chennai', 'nuclear power', 'kudankulam', 'invest', 'торгов', 'экономи', 'нефт',
+            'энерг', 'рупи', 'расч[её]т', 'национальн\w* валют', 'коридор', 'север.{0,3}юг', 'аэс', 'инвест']
+  - key: multilateral
+    en: BRICS, the SCO, the G20 and the UN
+    ru: БРИКС, ШОС, G20 и ООН
+    terms: ['brics', '\bSCO\b', 'g20', 'g-20', 'united nations', 'security council', '\bUN\b', 'multipolar',
+            'global south', 'брикс', '\bШОС\b', 'g20', '\bООН\b', 'совет\w* безопасност', 'многополяр',
+            'глобальн\w* юг']
+  - key: partnership
+    en: Partnership, summits and visits
+    ru: Партнёрство, саммиты и визиты
+    terms: ['partnership', 'privileged', 'strategic', 'summit', 'modi', 'visit', 'friendship', 'relations',
+            'cooperation', 'партн[её]рств', 'привилегированн', 'стратегическ', 'саммит', 'моди', 'визит', 'дружб',
+            'отношени', 'сотрудничеств']
+pins:
+  - digest: d82ca1d494   # Putin, Interview, 2025-12-04
+    ru: 'Наше сотрудничество с Индией в области энергетики не связано'
+  - digest: 8dabd08f67   # Lavrov, Meeting, 2026-01-20
+    ru: 'Хотел бы также отметить особо привилегированный стратегический характер нашего'
+  - digest: a4a122d5a2   # Lavrov, Meeting, 2024-07-17
+    ru: 'Индия сама определяет как ей торговать с кем ей'
+  - digest: 7ce094649c   # Zakharova, Briefing, 2025-05-06
+    ru: 'Обеспокоены эскалацией напряженности между Индией и Пакистаном, последовавшей за'
+exclude: []

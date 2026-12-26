@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ t.title_en }} · Topics · Readout</title>
+<meta name="description" content="{{ t.scope_en|truncate(155, True, '…') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/readout.css">
+<link rel="stylesheet" href="/static/css/topics.css">
+</head>
+<body>
+{% set section = "topics" %}{% include "_bar.html" %}
+{% macro quote_pair(q) -%}
+<div class="tp-pair">
+  <blockquote class="tp-ru" lang="ru">{{ q.ru }}</blockquote>
+  <blockquote class="tp-en">{{ q.en }}</blockquote>
+  {% if q.speaker %}<p class="tp-qspk">— {{ q.speaker }}</p>{% endif %}
+</div>
+{%- endmacro %}
+<main class="tp">
+  <h1>{{ t.title_en }}</h1>
+  {% if t.title_ru %}<p class="tp-ru-title" lang="ru">{{ t.title_ru }}</p>{% endif %}
+  <p class="tp-lede">{{ t.scope_en }}</p>
+  <p class="tp-stats" id="cov-l">Themes per year. Select a year to see only that year.</p>
+
+  {% if t.coverage %}
+  <div class="tp-cov" role="group" aria-label="Themes per year; pick a year to show only that year">
+    {% for c in t.coverage %}
+    <button type="button" class="tp-cov-col" data-year="{{ c.year }}" aria-pressed="false"{% if not c.n %} disabled{% endif %}
+            title="{{ 'Show only ' ~ c.year if c.n else c.year ~ ': nothing in this archive' }}">
+      <span class="tp-cov-bar{% if not c.n %} is-empty{% endif %}" style="height: {{ (c.n / t.coverage_max * 56)|round(0, 'ceil')|int if c.n else 2 }}px"></span>
+      <span class="tp-cov-y">{{ c.year[2:] if t.coverage|length > 10 else c.year }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if t.pins %}
+  <section class="tp-section" aria-labelledby="key-h">
+    <h2 id="key-h">Key lines</h2>
+    {% for p in t.pins %}
+    <article class="tp-key">
+      {{ quote_pair(p.quote) }}
+      <p class="tp-src">{{ p.entry.speaker }}{% if p.entry.with_others %} + others{% endif %} · {{ p.entry.format }} · {{ p.entry.date|day }} · <a href="/d/{{ p.entry.id }}#theme-{{ p.entry.n }}">summary</a>{% if p.entry.official %} · <a href="{{ p.entry.official }}" target="_blank" rel="noopener">official text</a>{% endif %}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="tp-section" aria-labelledby="all-h">
+    <h2 id="all-h">What was said, newest first</h2>
+    <div class="tp-filters">
+      {% if t.threads|length > 1 %}
+      <div class="tp-pills" role="group" aria-label="Thread">
+        <button type="button" class="tp-pill active" data-thread="all" aria-pressed="true">All threads</button>
+        {% for th in t.threads %}
+        <button type="button" class="tp-pill" data-thread="{{ th.key }}" aria-pressed="false" title="{{ th.ru }}">{{ th.en }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if t.speakers|length > 1 %}
+      <div class="tp-pills" role="group" aria-label="Speaker">
+        <button type="button" class="tp-pill active" data-spk="all" aria-pressed="true">Everyone</button>
+        {% for s in t.speakers %}
+        <button type="button" class="tp-pill" data-spk="{{ s.key }}" aria-pressed="false">{{ s.label }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <p class="tp-showing" id="tp-showing" aria-live="polite"></p>
+    </div>
+
+    <ol class="tp-list" id="tp-list">
+      {% for e in t.entries %}
+      <li class="tp-entry" data-thread="{{ e.thread }}" data-spk="{{ e.speaker_key }}" data-year="{{ e.year }}">
+        <p class="tp-meta">
+          <span class="tp-spk tp-spk-{{ e.speaker_key }}"{% if e.with_others %} title="Speakers: {{ e.speaker_line }}"{% endif %}>{{ e.speaker }}{% if e.with_others %}<span class="tp-others"> + others</span>{% endif %}</span>
+          {% if e.format %}<span>{{ e.format }}</span>{% endif %}
+          <time datetime="{{ e.date }}">{{ e.date|day }}</time>
+        </p>
+        <h3><a href="/d/{{ e.id }}#theme-{{ e.n }}">{{ e.title_en }}</a></h3>
+        {% if e.title_ru %}<p class="tp-theme-ru" lang="ru">{{ e.title_ru }}</p>{% endif %}
+        {% if not e.quotes and e.summary_en %}<p class="tp-summary">{{ e.summary_en }}</p>{% endif %}
+        {% for q in e.quotes %}{{ quote_pair(q) }}{% endfor %}
+        <p class="tp-src">
+          From <a href="/d/{{ e.id }}#theme-{{ e.n }}" title="{{ e.digest_title }}">{{ e.digest_title|truncate(90, True, '…') }}</a>{% if e.more %} · {{ e.more }} more {{ 'quote' if e.more == 1 else 'quotes' }} in the summary{% endif %}{% if e.official %} · <a href="{{ e.official }}" target="_blank" rel="noopener">official text</a>{% endif %}
+        </p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% include '_footer.html' %}
+</main>
+<script>
+(function () {
+  var state = { thread: 'all', spk: 'all', year: 'all' };
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.tp-entry'));
+  var showing = document.getElementById('tp-showing');
+  var bars = [].slice.call(document.querySelectorAll('.tp-cov-col'));
+  var pills = [].slice.call(document.querySelectorAll('.tp-pill'));
+  function apply() {
+    entries.forEach(function (li) {
+      var ok = (state.thread === 'all' || li.dataset.thread === state.thread) &&
+               (state.spk === 'all' || li.dataset.spk === state.spk) &&
+               (state.year === 'all' || li.dataset.year === state.year);
+      li.hidden = !ok;
+    });
+    bars.forEach(function (b) { mark(b, b.dataset.year === state.year); });
+    if (bars.length) bars[0].parentNode.classList.toggle('has-year', state.year !== 'all');
+    pills.forEach(function (b) { mark(b, b.dataset[keyOf(b)] === state[keyOf(b)]); });
+    var any = entries.some(function (li) { return !li.hidden; });
+    showing.textContent = !any ? 'Nothing matches these filters.' :
+      state.year === 'all' ? '' : 'Showing ' + state.year + ' (pick the year again to show all years)';
+  }
+  function mark(b, on) {
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function keyOf(b) { return b.dataset.thread !== undefined ? 'thread' : 'spk'; }
+  // Filters live in the address, so refresh and shared links keep them.
+  var names = { thread: 'thread', spk: 'speaker', year: 'year' };
+  function saveUrl() {
+    var u = new URL(location.href);
+    Object.keys(names).forEach(function (k) {
+      if (state[k] === 'all') u.searchParams.delete(names[k]);
+      else u.searchParams.set(names[k], state[k]);
+    });
+    history.replaceState(null, '', u);
+  }
+  var params = new URLSearchParams(location.search);
+  Object.keys(names).forEach(function (k) {
+    var v = params.get(names[k]);
+    if (v && entries.some(function (li) { return li.dataset[k] === v; })) state[k] = v;
+  });
+  bars.forEach(function (bar) {
+    bar.addEventListener('click', function () {
+      state.year = state.year === bar.dataset.year ? 'all' : bar.dataset.year;
+      apply();
+      saveUrl();
+      if (state.year !== 'all') document.getElementById('all-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  pills.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state[keyOf(btn)] = btn.dataset[keyOf(btn)];
+      apply();
+      saveUrl();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
