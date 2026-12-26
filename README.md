@@ -1,8 +1,8 @@
-# Readout
+# readoutrussia
 
-Readout collects digests of official Russian press: the Kremlin, the foreign ministry, and selected video transcripts. Each digest pairs English summaries and translations of the quoted statements with the Russian original, theme by theme.
+readoutrussia collects digests of official Russian press: the Kremlin, the foreign ministry, and selected video transcripts. Each digest pairs English summaries and translations of the quoted statements with the Russian original, theme by theme.
 
-Live: [readout.russkysong.com](https://readout.russkysong.com)
+Live: [readoutrussia.russkysong.com](https://readoutrussia.russkysong.com)
 
 The Russian text is primary, and the English is a translation and summary of it. Each digest has a full edition and a short one.
 
@@ -28,8 +28,8 @@ You need Git, Python 3.10 or newer, and Ollama.
 macOS and Linux:
 
 ```bash
-git clone https://github.com/russkysong/readout.git
-cd readout
+git clone https://github.com/russkysong/readoutrussia.git
+cd readoutrussia
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ollama pull gemma4:12b
@@ -38,8 +38,8 @@ ollama pull gemma4:12b
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/russkysong/readout.git
-cd readout
+git clone https://github.com/russkysong/readoutrussia.git
+cd readoutrussia
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull gemma4:12b

@@ -1,12 +1,12 @@
-"""Readout states translations + summaries (not 'glosses') in prompts, UI, meta, docs."""
+"""readoutrussia states translations + summaries (not 'glosses') in prompts, UI, meta, docs."""
 import re
 from pathlib import Path
 
 import analyzer
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = "Readout: English Digests of Russian Official Statements"
-DESC = "Readout publishes free English summaries and translations of official Russian statements from the Kremlin and the Foreign Ministry, beside the Russian originals, with source links and topic pages."
+TITLE = "readoutrussia: English Digests of Russian Official Statements"
+DESC = "readoutrussia publishes free English summaries and translations of official Russian statements from the Kremlin and the Foreign Ministry, beside the Russian originals, with source links and topic pages."
 
 
 def test_prompts_ask_for_translations_not_glosses():
@@ -29,7 +29,7 @@ def test_templates_and_docs_have_no_gloss_wording():
 
 def test_index_meta():
     html = (ROOT / "templates/index.html").read_text(encoding="utf-8")
-    assert "<title>Readout: English Digests of Russian Official Statements</title>" in html
+    assert "<title>readoutrussia: English Digests of Russian Official Statements</title>" in html
     assert f'<meta name="description" content="{DESC}">' in html
     assert f'<meta property="og:title" content="{TITLE}">' in html
     assert f'<meta property="og:description" content="{DESC}">' in html

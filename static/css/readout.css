@@ -1,4 +1,4 @@
-/* Readout — Editorial archive design system
+/* readoutrussia — Editorial archive design system
    Quiet reading desk: list + bilingual text. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,10 +106,15 @@ body {
   gap: 1px;
 }
 .logo-word strong {
-  letter-spacing: -0.005em;
+  letter-spacing: 0.02em;
   font-family: var(--font-read);
   font-weight: 400;
-  font-size: 18px;
+  font-size: 20px;
+  font-variant-caps: small-caps;
+}
+/* Narrow phones: keep the name and both tabs on one row. */
+@media (max-width: 420px) {
+  .logo-word strong { font-size: 17px; letter-spacing: 0; }
 }
 .logo-word span {
   font-size: 10px;

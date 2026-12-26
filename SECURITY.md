@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Security fixes are applied to the latest `main` branch of Readout.
+Security fixes are applied to the latest `main` branch of readoutrussia.
 
 ## Reporting a Vulnerability
 
